@@ -203,7 +203,7 @@ div.pack{cursor:default}
 .talk{padding-bottom:calc(var(--gap) - 40px)}
 .talk-text{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,5vw,72px);align-items:start}
 .talk-text .lead{max-width:35em;padding-top:.45em}
-.talk-film{width:min(100%,calc((100svh - 160px)*1.7778));margin-top:clamp(28px,3.2vw,48px)}
+.talk-film{scroll-margin-top:calc(var(--head) + 14px);width:min(100%,calc((100svh - 160px)*1.7778));margin-top:clamp(28px,3.2vw,48px)}
 .talk-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--night)}
 .talk-box video,.talk-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .talk-box video{z-index:1;cursor:pointer}
@@ -418,6 +418,7 @@ div.pack{cursor:default}
   .xbar-c{gap:9px;font-size:15px}
   .head{position:relative;transition:none}
   .talk,.ingr,.post,.faq{scroll-margin-top:32px}
+  .talk-film{scroll-margin-top:16px}
   .head .cap{display:none}
   .logo{width:66px;height:46px}
   .head-end{gap:10px}
@@ -552,6 +553,7 @@ div.pack{cursor:default}
   .logo{width:66px;height:46px}
   .head-end{flex:1 1 auto;gap:10px;margin-left:-8px;justify-content:space-between}
   .talk,.ingr,.post,.faq{scroll-margin-top:24px}
+  .talk-film{scroll-margin-top:8px}
   .ice-text{padding-top:62px}
   .ice-text h1{font-size:clamp(25px,3.6vw,32px);line-height:1.06}
   .ice-text .lead{max-width:22em;font-size:16px;line-height:1.35;margin-top:5px}
@@ -723,12 +725,12 @@ div.pack{cursor:default}
 </section>
 
 <!-- 3. the film: a presenter explains the product, then the animation shows the way through the body. It starts by itself when it stands on the screen, without sound, because browsers allow no sound before a click; its words stand in the picture, and a button turns the sound on -->
-<section class="talk wrap" id="video" data-tone="day">
+<section class="talk wrap" data-tone="day">
   <div class="talk-text">
     <h2><span class="fi" lang="fi">Jumbo&nbsp;V videolla</span><span class="en" lang="en">Jumbo&nbsp;V on video</span></h2>
     <p class="lead"><span class="fi" lang="fi">Esittelijä kertoo, mikä Jumbo&nbsp;V on ja miten se otetaan. Sen jälkeen animaatio näyttää, mitä kapselille tapahtuu kehossa.</span><span class="en" lang="en">A presenter explains what Jumbo&nbsp;V is and how to take it. Then an animation shows what happens to the capsule in the body.</span></p>
   </div>
-  <div class="talk-film">
+  <div class="talk-film" id="video">          <!-- the menu and a link land on the film itself: it runs without sound at first, so its captions must be in view -->
   <div class="talk-box" data-talk>
     <video data-talk-film playsinline preload="none" aria-label="Esittelyvideo Jumbo V:stä" data-fi-aria-label="Esittelyvideo Jumbo V:stä" data-en-aria-label="Video about Jumbo V" data-tr="aria-label"></video>
     <picture><source media="(max-width: 860px) and (orientation: portrait)" srcset="img/talk-tall.jpg"><img src="img/talk-wide.jpg" width="1920" height="1080" alt="Harmaatukkainen mies valkoisessa takissa istuu pöydän takana, Jumbo V -purkki ja kapseli edessään" data-fi-alt="Harmaatukkainen mies valkoisessa takissa istuu pöydän takana, Jumbo V -purkki ja kapseli edessään" data-en-alt="A grey-haired man in a white coat sits behind a table, a Jumbo V bottle and a capsule in front of him" loading="lazy" data-tr="alt"></picture>
@@ -1069,7 +1071,7 @@ div.pack{cursor:default}
   $('[data-films]').addEventListener('click', function () { stopped = !stopped; label(); films(); if (stopped && !tv.paused && talk.classList.contains('is-quiet')) { left = true; tv.pause() } else talkFrame() })
   label()
 
-  /* the presenter's film: tall on a phone, wide elsewhere, spoken in the language of the page. It starts by itself once, without sound (browsers allow none before a click), when more than half of it
+  /* the presenter's film: tall on a phone, wide elsewhere, spoken in the language of the page. It starts by itself once, without sound (browsers allow none before a click), when most of it
      stands on the screen, and it waits while it is off the screen. "Sound on", or a click on the picture, turns the sound on; in the first 12 seconds it also starts anew, so that nothing he says is missed.
      Not by itself: for people who asked for less motion or for saved data, and while the page's films are stopped.
      Its controls stand below the picture, because the browser's own bar covers the captions; only on the full screen the browser's bar is used */
@@ -1110,8 +1112,8 @@ div.pack{cursor:default}
   function talkSeen() { var r = tv.getBoundingClientRect(), h = window.innerHeight; return (Math.min(r.bottom, h) - Math.max(r.top, 0)) / Math.min(r.height, h) }
   function talkFrame() {
     if (!tv.paused) { if (talkSeen() <= 0 && !talkBig()) { left = talk.classList.contains('is-quiet'); tv.pause() } return }
-    if (soon || !(left || own && !talk.classList.contains('is-on')) || stopped || d.hidden || talkSeen() < .55) return
-    soon = setTimeout(function () { soon = 0; if (stopped || d.hidden || !tv.paused || talkSeen() < .55) return; if (left) { left = false; talkRun() } else if (own && !talk.classList.contains('is-on')) talkStart(true) }, 350)          /* a page that only runs past does not start it */
+    if (soon || !(left || own && !talk.classList.contains('is-on')) || stopped || d.hidden || talkSeen() < .7) return
+    soon = setTimeout(function () { soon = 0; if (stopped || d.hidden || !tv.paused || talkSeen() < .7) return; if (left) { left = false; talkRun() } else if (own && !talk.classList.contains('is-on')) talkStart(true) }, 350)          /* a page that only runs past does not start it */
   }
 
   /* the capsule slides over the ice once, when its picture is there */

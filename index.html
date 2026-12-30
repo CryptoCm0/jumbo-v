@@ -235,10 +235,12 @@ div.pack{cursor:default}
 
 /* 5 */
 .use{position:relative}
-.js .use:not(.is-flat){height:340vh;height:340svh}
-.use-pin{position:relative;overflow:hidden;background:#4C5664}
-.js .use:not(.is-flat) .use-pin{position:sticky;top:0;height:100vh;height:100svh}
-.use-box{position:absolute;inset:0;overflow:hidden;container-type:size}
+.use-pin{display:grid;background:#4C5664}
+.use-pin>*{grid-area:1/1}
+/* whatever hour it is up there, the foot of the section runs into the night of the next one */
+.use-pin{position:relative}
+.use-pin::after{content:'';position:absolute;z-index:1;inset:auto 0 0;height:clamp(90px,16svh,150px);background:linear-gradient(180deg,rgba(11,23,37,0),var(--night));pointer-events:none}
+.use-box{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;container-type:size}
 .use-scene{width:max(100cqw,177.78cqh);left:calc(50% - max(0px,177.78cqh - 112cqw)*.5);top:50%;transform:translate(-50%,-50%)}
 .u-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 [data-u-night]{opacity:0;will-change:opacity}
@@ -247,25 +249,74 @@ div.pack{cursor:default}
 .u-1{--snow:49%;left:52.539%;top:33.333%;width:9.961%}.u-2{--snow:57%;left:70.312%;top:34.306%;width:8.203%}.u-3{--snow:65%;left:89.453%;top:34.028%;width:10.547%}
 .u-win{mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(#000 var(--snow),transparent calc(var(--snow) + 5%));mask-image:linear-gradient(#000 var(--snow),transparent calc(var(--snow) + 5%))}
 .u-lamp.is-on{opacity:1}
-.use-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,23,37,.62) 0,rgba(11,23,37,.42) 34%,rgba(11,23,37,0) 52%)}
-.use-text{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-top:var(--head);padding-bottom:15svh}
-.js .use:not(.is-flat) .use-text{height:100%;min-height:0}
-.min{margin:clamp(8px,2.4svh,28px) 0 clamp(8px,2.2svh,24px);font-size:clamp(104px,24svh,240px);font-weight:500;line-height:.86;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .min span{display:inline-block;margin-left:-.045em}
 .min i{display:inline-block;font-style:normal}
 .min .t1{margin:0 -.1em}
 .min .u1{transform:translateX(-.1em)}
-.min small{font-size:.24em;letter-spacing:-.02em;margin-left:.42em}
-.steps{max-width:27em}
-.steps p{margin-top:8px}
-.js .use:not(.is-flat) .steps{display:grid}
-.js .use:not(.is-flat) .steps li{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.js .use:not(.is-flat) .steps li.is-on{opacity:1;visibility:visible;transition:opacity .4s .18s}
-.js .use:not(.is-flat) .at{display:none}
-.at{display:block;font-size:16px;opacity:.8}
-.is-flat .min{display:none}
-.is-flat .steps li{margin-top:28px}
-.is-flat .steps{margin-top:8px}
+.use-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,23,37,.7) 0,rgba(11,23,37,.52) 34%,rgba(11,23,37,0) 54%)}
+/* the capsule is taken: it leaves the sill towards the visitor, the water sinks. Taking it back is a plain fade */
+.u-cap{transition:opacity .35s}
+.u-fly{position:absolute;left:55.911%;top:78.38%;width:6.849%;height:auto;max-width:none;opacity:0;pointer-events:none}
+.u-glass{position:absolute;left:77.734%;top:42.222%;width:14.141%;height:auto;max-width:none;opacity:0;transition:opacity .35s}
+.u-surface{position:absolute;left:78.438%;top:48.889%;width:12.891%;height:auto;max-width:none;opacity:0}
+.is-taken .u-cap{opacity:0;transition-duration:.18s}
+.is-taken .u-glass{opacity:1;transition-duration:0s;animation:sink 1s .62s cubic-bezier(.45,.05,.55,.95) backwards}
+.is-taken .u-surface{animation:surface 1s .62s cubic-bezier(.45,.05,.55,.95)}
+.is-taken .u-fly{animation:fly .72s cubic-bezier(.5,.02,.75,.6)}
+@keyframes fly{0%{opacity:1;transform:none}55%{opacity:1}100%{opacity:0;transform:translate(-14%,-330%) scale(2.5) rotate(-16deg)}}
+@keyframes sink{0%{clip-path:inset(0 0 79.8% 0)}99.9%{clip-path:inset(0 0 44.6% 0)}100%{clip-path:inset(0)}}
+@keyframes surface{0%{opacity:0}6%{opacity:1}100%{opacity:1;transform:translateY(408%) scale(.91,1.2)}}
+/* the button on the capsule; its ring goes out until somebody takes it */
+.u-take{position:absolute;left:53.6%;top:74.4%;width:11.5%;height:12.2%;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;opacity:0;visibility:hidden;-webkit-tap-highlight-color:transparent;transition:opacity .25s,visibility 0s .25s}
+.is-live .u-take{opacity:1;visibility:visible;transition:opacity .4s}
+.is-taken .u-take{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.u-take::before,.u-take::after{content:'';position:absolute;left:16%;top:22%;width:68%;height:58%;border:2px solid var(--label);border-radius:99px}
+.u-take::after{animation:ring 2.4s infinite}
+@keyframes ring{0%{opacity:.9;transform:none}70%,100%{opacity:0;transform:scale(1.45,1.9)}}
+.is-still .u-take::after{animation:none}
+.u-take:focus-visible{outline:0}
+.u-take:focus-visible .u-chip{outline:3px solid var(--label);outline-offset:3px}
+.u-chip{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;padding:0 18px;height:42px;display:flex;align-items:center;border-radius:21px;background:var(--label);font-weight:500;font-size:16px;line-height:1;white-space:nowrap;transition:transform .2s}
+@media (hover:hover){.u-take:hover .u-chip{transform:translateY(-3px)}}
+html .u-short{display:none}
+/* pulled sideways the picture goes through the half hour; up and down still scrolls the page */
+.is-live .use-box{touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.use-box img{-webkit-user-drag:none;pointer-events:none}
+.use-text{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-top:calc(var(--head) + 16px);padding-bottom:40px;pointer-events:none}
+.use-col{width:min(100%,29em);pointer-events:auto}
+.use:not(.is-live) :is(.eve,.use-line,.min){display:none}
+/* the visitor's own time */
+.eve{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:clamp(12px,2.4svh,24px)}
+.eve-c{display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.eve output{min-width:3.9em;text-align:center;font-size:22px;font-weight:500}
+.eve button{appearance:none;width:44px;height:44px;padding:0;border:1.5px solid rgba(245,248,251,.7);border-radius:50%;background:none;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.eve button:disabled{opacity:.35;cursor:default}
+@media (hover:hover){.eve button:not(:disabled):hover{background:var(--label);color:var(--ink)}}
+.min{display:flex;align-items:flex-end;margin:clamp(12px,2.6svh,28px) 0 clamp(4px,1svh,12px);font-size:clamp(84px,17svh,168px);font-weight:500;line-height:.86;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.min small{display:flex;flex-direction:column;gap:.3em;margin:0 0 .28em .7em;font-size:clamp(20px,.17em,26px);line-height:1;letter-spacing:-.01em}
+.min b{font-weight:400;font-size:.86em;letter-spacing:0;white-space:nowrap}
+.use-line input{--p:0%;--track:linear-gradient(90deg,var(--label) var(--p),rgba(245,248,251,.34) var(--p));--pill:linear-gradient(90deg,var(--red) 50%,var(--black) 50%);appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+.use-line input:active{cursor:grabbing}
+.use-line input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--track)}
+.use-line input::-moz-range-track{height:4px;border-radius:2px;background:var(--track)}
+.use-line input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:28px;margin-top:-12px;border:0;border-radius:14px;background:var(--pill);box-shadow:0 0 0 1.5px rgba(245,248,251,.75)}
+.use-line input::-moz-range-thumb{width:56px;height:28px;border:0;border-radius:14px;background:var(--pill);box-shadow:0 0 0 1.5px rgba(245,248,251,.75)}
+.use-line input:focus-visible{outline:0}
+.use-line input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--label);outline-offset:4px}
+.use-line input:focus-visible::-moz-range-thumb{outline:3px solid var(--label);outline-offset:4px}
+.use-ends{display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-top:-6px;font-size:16px;font-variant-numeric:tabular-nums}
+.use-ends .link{min-height:40px;font-size:16px;visibility:hidden}
+.is-taken .use-ends .link{visibility:visible}
+/* the three steps with their times: the one the evening stands at is bright, a tap goes to it */
+.steps{margin-top:clamp(6px,1.4svh,16px)}
+.steps li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:0 12px;padding:clamp(8px,1.5svh,14px) 0;border-top:1px solid rgba(245,248,251,.24);color:rgba(245,248,251,.8);transition:color .3s}
+.is-live .steps li{cursor:pointer}
+.steps li.is-on,.use:not(.is-live) .steps li{color:var(--label)}
+.steps .at{grid-row:1/3;padding-top:.12em;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps h3{font-size:19px;line-height:1.3}
+.steps h3 button{appearance:none;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:inherit}
+.is-live .steps li.is-on h3 button{text-decoration:underline;text-decoration-color:#E5303B;text-decoration-thickness:2px;text-underline-offset:.28em}
+.steps p{margin-top:3px;font-size:16px;line-height:1.4}
 
 /* 6. inside the body. A film is 16 by 9 and its subject stands at two thirds of its width; it is laid so that the subject stands at --at of the screen, and its edges melt into the night blue */
 .in{position:relative;padding-bottom:var(--gap)}
@@ -465,14 +516,16 @@ div.pack{cursor:default}
   .thumbs button{width:68px;height:68px;border-radius:16px}
   .thumbs button img{border-radius:16px}
   .heaps{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px}
-  .use-pin{background:color-mix(in srgb,#4C5664,#0B1725 calc(var(--n,0)*100%))}
-  .js .use:not(.is-flat) .use-pin{display:flex;flex-direction:column}
-  .use-box{--bh:min(62svh,109.2vw,calc(100svh - 336px));position:relative;inset:auto;flex:0 0 var(--bh);height:var(--bh);-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent 100%)}
+  .use-pin{display:block;background:color-mix(in srgb,#4C5664,#0B1725 calc(var(--n,0)*100%))}
+  .use-box{position:relative;height:min(56svh,104vw);-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 7px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 7px),transparent 100%)}
   .use-scene{width:max(177.78cqh,194.2cqw);left:calc(max(177.78cqh,194.2cqw)*-.485);top:auto;bottom:min(0px,calc((100cqh - 109.24cqw)*.25));transform:none}
   .use-shade{display:none}
-  .use-text{min-height:0;justify-content:flex-start;padding-top:22px;padding-bottom:24px}
-  .js .use:not(.is-flat) .use-text{flex:1 1 auto;height:auto}
-  .min{font-size:clamp(72px,13svh,132px);margin:6px 0 12px}
+  .use-text{min-height:0;padding-top:16px;padding-bottom:64px}
+  .use-col{width:100%}
+  .u-chip{height:38px;padding:0 15px;bottom:auto;top:calc(100% - 8px)}          /* under the capsule: above it the word would cover the bottle */
+  html .u-long{display:none}html .u-short{display:inline}
+  .min{font-size:clamp(84px,24vw,132px);margin:12px 0 0}
+  .steps li{grid-template-columns:6.3em minmax(0,1fr)}
   .who-film{height:auto;aspect-ratio:8/7;object-position:19% 50%}
   .men{grid-template-columns:minmax(0,1fr);gap:44px}
   .men li{max-width:560px}
@@ -583,14 +636,16 @@ div.pack{cursor:default}
   .leg-text{height:100%;justify-content:center;padding-top:0}
   .leg-text h2{font-size:26px;max-width:9em}
   .leg-text .lead{font-size:16px;line-height:1.4;max-width:17em}
-  .js .use:not(.is-flat) .use-pin{display:block}
-  .use-box{position:absolute;inset:0 0 58px;height:auto;-webkit-mask-image:none;mask-image:none}
-  .use-scene{width:max(100cqw,177.78cqh);left:50%;top:46%;bottom:auto;transform:translate(-50%,-50%)}
+  .use-pin{display:grid}
+  .use-box{position:sticky;height:calc(100svh - 58px);-webkit-mask-image:none;mask-image:none}
+  .use-scene{width:max(100cqw,177.78cqh);left:50%;top:auto;bottom:-3%;transform:translateX(-50%)}
   .use-shade{display:block}
-  .use-text{padding-top:16px;padding-bottom:70px;justify-content:center}
+  .use-text{padding-top:20px;padding-bottom:84px}
+  .use-col{width:min(100%,46vw)}
   .use-text h2{font-size:26px}
-  .steps{max-width:20em;font-size:16px}
   .min{font-size:76px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps .at{grid-row:auto}
   .bar{padding-block:6px}
   .bar .cap,.ice-buy .cap,.talk-box .cap{height:46px;font-size:16px}
   .bar .cap-a,.ice-buy .cap-a,.talk-box .cap-a{height:43px;border-radius:22px 0 0 22px}
@@ -617,6 +672,8 @@ div.pack{cursor:default}
   .talk-box .loud .cap-a{display:none}
   .talk-box .loud .cap-b{width:46px;padding:0;border-radius:23px;background:linear-gradient(180deg,#DB2430 0,#CF1420 38%,#BC101B 100%)}
 }
+/* the narrowest phones: the time stands above its step */
+@media (max-width:350px){.steps li{grid-template-columns:minmax(0,1fr)}.steps .at{grid-row:auto}}
 </style>
 <noscript><style>video[data-poster]::-webkit-media-controls{display:none!important}video[data-poster="img/capsule-first.jpg"]{background:url(img/capsule-first.jpg) center/cover!important}video[data-poster="img/couple-first.jpg"]{background:url(img/couple-first.jpg) center/cover!important}video[data-poster="img/envelope-last.jpg"]{background:url(img/envelope-last.jpg) center/cover!important}video[data-poster="img/envelope-sq-last.jpg"]{background:url(img/envelope-sq-last.jpg) center/cover!important}video[data-poster="img/in-1.jpg"]{background:url(img/in-1.jpg) center/cover!important}video[data-poster="img/in-2.jpg"]{background:url(img/in-2.jpg) center/cover!important}video[data-poster="img/in-3.jpg"]{background:url(img/in-3.jpg) center/cover!important}video[data-poster="img/in-4.jpg"]{background:url(img/in-4.jpg) center/cover!important}video[data-poster="img/in-5.jpg"]{background:url(img/in-5.jpg) center/cover!important}video[data-poster="img/man30-first.jpg"]{background:url(img/man30-first.jpg) center/cover!important}video[data-poster="img/man35-first.jpg"]{background:url(img/man35-first.jpg) center/cover!important}video[data-poster="img/man68-first.jpg"]{background:url(img/man68-first.jpg) center/cover!important}video[data-poster="img/night.jpg"]{background:url(img/night.jpg) center/cover!important}video[data-poster="img/palm-last.jpg"]{background:url(img/palm-last.jpg) center/cover!important}video[data-poster="img/xmas.jpg"]{background:url(img/xmas.jpg) center/cover!important}</style></noscript>
 </head>
@@ -775,10 +832,13 @@ div.pack{cursor:default}
 <!-- 5. how to use: half an hour passes while the page is scrolled, dusk turns to night, lights go on across the lake -->
 <section class="use" id="kaytto" data-use data-tone="night">
   <div class="use-pin">
-    <div class="use-box">
-      <div class="scene use-scene" role="img" aria-label="Jumbo V -purkki, kapseli ja vesilasi ikkunalaudalla, ulkona ilta pimenee" data-fi-aria-label="Jumbo V -purkki, kapseli ja vesilasi ikkunalaudalla, ulkona ilta pimenee" data-en-aria-label="A Jumbo V bottle, a capsule and a glass of water on a window sill while it gets dark outside" data-tr="aria-label">
-        <img class="u-full" src="img/window-dusk.jpg" width="2560" height="1440" alt="" loading="lazy">
-        <img class="u-cap" data-u-cap src="img/window-capsule.webp" alt="" loading="lazy">
+    <!-- the picture answers: a tap on the capsule takes it, the water in the glass sinks and the half hour starts. The slider, the three steps and a sideways pull on the picture move the same evening (use() in jv.js) -->
+    <div class="use-box" data-u-box>
+      <div class="scene use-scene">
+        <img class="u-full" src="img/window-dusk.jpg" width="2560" height="1440" alt="Jumbo V -purkki, kapseli ja vesilasi ikkunalaudalla, ulkona ilta pimenee" data-fi-alt="Jumbo V -purkki, kapseli ja vesilasi ikkunalaudalla, ulkona ilta pimenee" data-en-alt="A Jumbo V bottle, a capsule and a glass of water on a window sill while it gets dark outside" loading="lazy" data-tr="alt">
+        <img class="u-glass" src="img/window-glass.webp" alt="" loading="lazy">
+        <img class="u-surface" src="img/window-surface.webp" alt="" loading="lazy">
+        <img class="u-cap" src="img/window-capsule.webp" alt="" loading="lazy">
         <!-- the lamps' light on the snow comes with the night; the lit windows are seen at once -->
         <div class="u-full" data-u-night><img class="u-full" src="img/window-night.jpg" width="2560" height="1440" alt="" loading="lazy">
           <img class="u-lamp u-1" data-u-lamp src="img/cabin-1.webp" alt="" loading="lazy">
@@ -787,18 +847,29 @@ div.pack{cursor:default}
         <img class="u-lamp u-win u-1" data-u-lamp src="img/cabin-1.webp" alt="" loading="lazy">
         <img class="u-lamp u-win u-2" data-u-lamp src="img/cabin-2.webp" alt="" loading="lazy">
         <img class="u-lamp u-win u-3" data-u-lamp src="img/cabin-3.webp" alt="" loading="lazy">
+        <img class="u-fly" src="img/window-capsule-cut.webp" alt="" loading="lazy">
+        <button type="button" class="u-take" data-u-take aria-label="Ota kapseli" data-fi-aria-label="Ota kapseli" data-en-aria-label="Take the capsule" data-tr="aria-label"><span class="u-chip"><span class="fi" lang="fi">Ota kapseli</span><span class="en" lang="en"><span class="u-long">Take the capsule</span><span class="u-short">Take it</span></span></span></button>
       </div>
       <div class="use-shade"></div>
     </div>
-    <div class="use-text wrap">
+    <div class="use-text wrap"><div class="use-col">
       <h2><span class="fi" lang="fi">Näin käytät</span><span class="en" lang="en">How to use</span></h2>
-      <p class="min" aria-hidden="true"><span data-min>0</span><small>min</small></p>
+      <div class="eve" data-eve-box role="group" aria-label="Illan alkamisaika" data-fi-aria-label="Illan alkamisaika" data-en-aria-label="The time your evening starts" data-tr="aria-label">
+        <span class="eve-l"><span class="fi" lang="fi">Ilta alkaa klo</span><span class="en" lang="en">Your evening starts at</span></span>
+        <span class="eve-c"><button type="button" data-eve="-30" aria-label="Puoli tuntia aikaisemmin" data-fi-aria-label="Puoli tuntia aikaisemmin" data-en-aria-label="Half an hour earlier" data-tr="aria-label">−</button><output data-eve-at>21.00</output><button type="button" data-eve="30" aria-label="Puoli tuntia myöhemmin" data-fi-aria-label="Puoli tuntia myöhemmin" data-en-aria-label="Half an hour later" data-tr="aria-label">+</button></span>
+      </div>
+      <p class="min" aria-hidden="true"><span data-min>0</span><small>min<b data-now></b></small></p>
+      <div class="use-line">
+        <input type="range" min="0" max="30" step="0.1" value="0" data-u-line aria-label="Aika kapselin ottamisesta" data-fi-aria-label="Aika kapselin ottamisesta" data-en-aria-label="Time since the capsule" data-tr="aria-label">
+        <p class="use-ends"><span data-at-0></span><button type="button" class="link" data-u-again><span class="fi" lang="fi">Alusta</span><span class="en" lang="en">Start again</span></button><span data-at-30></span></p>
+      </div>
       <ol class="steps">
-        <li class="is-on" data-step><span class="at">0 min</span><h3><span class="fi" lang="fi">Ota yksi kapseli veden kanssa</span><span class="en" lang="en">Take one capsule with water</span></h3><p><span class="fi" lang="fi">Ota se 30 minuuttia ennen seksiä.</span><span class="en" lang="en">Take it 30 minutes before sex.</span></p></li>
-        <li data-step><span class="at">15 min</span><h3><span class="fi" lang="fi">Odota puoli tuntia</span><span class="en" lang="en">Wait half an hour</span></h3><p><span class="fi" lang="fi">Vaikutus vaihtelee ihmisestä toiseen.</span><span class="en" lang="en">The effect varies from person to person.</span></p></li>
-        <li data-step><span class="at">30 min</span><h3><span class="fi" lang="fi">Enintään yksi kapseli vuorokaudessa</span><span class="en" lang="en">No more than one capsule a day</span></h3><p><span class="fi" lang="fi">Älä ylitä annosta. Jos käytät lääkkeitä, kysy ensin lääkäriltä.</span><span class="en" lang="en">Do not exceed the dose. If you take medicine, ask a doctor first.</span></p></li>
+        <li class="is-on" data-step="0"><span class="at" data-when>0 min</span><h3><button type="button"><span class="fi" lang="fi">Ota yksi kapseli veden kanssa</span><span class="en" lang="en">Take one capsule with water</span></button></h3><p><span class="fi" lang="fi">Ota se 30 minuuttia ennen seksiä.</span><span class="en" lang="en">Take it 30 minutes before sex.</span></p></li>
+        <li data-step="15"><span class="at" data-when>0–30 min</span><h3><button type="button"><span class="fi" lang="fi">Odota puoli tuntia</span><span class="en" lang="en">Wait half an hour</span></button></h3><p><span class="fi" lang="fi">Vaikutus vaihtelee ihmisestä toiseen.</span><span class="en" lang="en">The effect varies from person to person.</span></p></li>
+        <li data-step="30"><span class="at"><span class="fi" lang="fi">Huomenna</span><span class="en" lang="en">Tomorrow</span></span><h3><button type="button"><span class="fi" lang="fi">Enintään yksi kapseli vuorokaudessa</span><span class="en" lang="en">No more than one capsule a day</span></button></h3><p><span data-next hidden></span><span class="fi" lang="fi">Älä ylitä annosta. Jos käytät lääkkeitä, kysy ensin lääkäriltä.</span><span class="en" lang="en">Do not exceed the dose. If you take medicine, ask a doctor first.</span></p></li>
       </ol>
-    </div>
+      <p class="sr" aria-live="polite" data-u-say></p>
+    </div></div>
   </div>
 </section>
 
@@ -1131,20 +1202,62 @@ div.pack{cursor:default}
   function go() { hero.classList.add('glide') }
   if (gl.complete && gl.naturalWidth) go(); else { gl.addEventListener('load', go); setTimeout(go, 3000) }
 
-  /* how to use: the scroll is the clock */
-  var use = $('[data-use]'), dark = $('[data-u-night]'), cap = $('[data-u-cap]'), lamps = $$('[data-u-lamp]'), mins = $('[data-min]'), steps = $$('[data-step]')
-  if (calm) use.classList.add('is-flat')
-  var at = [.42, .58, .74], last = {}
-  function clock() {
-    if (use.classList.contains('is-flat')) return
-    var r = use.getBoundingClientRect(), span = r.height - window.innerHeight; if (r.top > window.innerHeight || r.bottom < 0) return
-    var p = clamp(-r.top / span, 0, 1), t = clamp((p - .1) / .78, 0, 1), n = t * t * (3 - 2 * t)
-    dark.style.opacity = n.toFixed(3); use.style.setProperty('--n', n.toFixed(3))
-    cap.style.opacity = (1 - clamp((p - .12) / .06, 0, 1)).toFixed(3)
-    lamps.forEach(function (l, i) { l.classList.toggle('is-on', p > at[i % 3]) })
-    var m = Math.round(30 * t); if (m !== last.m) { last.m = m; mins.innerHTML = m > 9 ? (m < 20 ? '<i class="t1">1</i>' : Math.floor(m / 10)) + '' + m % 10 : m === 1 ? '<i class="u1">1</i>' : m }
-    var s = m < 8 ? 0 : m < 26 ? 1 : 2; if (s !== last.s) { last.s = s; steps.forEach(function (e, i) { e.classList.toggle('is-on', i === s) }) }
+  /* how to use: one evening in the visitor's hands. m is the time since the capsule in minutes, 0 to 30, and everything in the picture follows from it; eve is when the evening starts, in minutes of the day.
+     The capsule on the sill, the slider, the three steps and a sideways pull on the picture all move m */
+  var use = $('[data-use]'), dark = $('[data-u-night]'), lamps = $$('[data-u-lamp]'), mins = $('[data-min]'), steps = $$('[data-step]'), line = $('[data-u-line]'), take = $('[data-u-take]'), ubox = $('[data-u-box]')
+  var m = 0, eve = 1260, EVE = [1020, 1410], lit = [12, 18, 24], runs = 0, wake = 0, last = {}
+  function hm(v) { var h = Math.floor(v / 60) % 24, x = ('0' + Math.floor(v % 60)).slice(-2); return both(h + '.' + x, ('0' + h).slice(-2) + ':' + x) }
+  function hms(v) { var h = Math.floor(v / 60) % 24, x = ('0' + Math.floor(v % 60)).slice(-2); return root.lang === 'fi' ? h + '.' + x : ('0' + h).slice(-2) + ':' + x }
+  function paint() {
+    var t = m / 30, n = t * t * (3 - 2 * t), k = Math.round(m), i = m < .5 ? 0 : m < 29.5 ? 1 : 2
+    dark.style.opacity = n.toFixed(3); use.style.setProperty('--n', n.toFixed(3)); line.value = m; line.style.setProperty('--p', (t * 100).toFixed(2) + '%')
+    if (m > 0) taken(true)
+    lamps.forEach(function (l, j) { l.classList.toggle('is-on', m > lit[j % 3]) })
+    if (k !== last.k) { last.k = k; mins.innerHTML = k > 9 ? (k < 20 ? '<i class="t1">1</i>' : Math.floor(k / 10)) + '' + k % 10 : k === 1 ? '<i class="u1">1</i>' : k }
+    if (k + eve * 100 !== last.c) { last.c = k + eve * 100; $('[data-now]').innerHTML = both('klo&nbsp;', '') + hm(eve - 30 + k) }
+    line.setAttribute('aria-valuetext', k + ' min, ' + hms(eve - 30 + k))
+    if (i !== last.i) { last.i = i; steps.forEach(function (e, j) { e.classList.toggle('is-on', j === i); $('button', e).setAttribute('aria-current', j === i ? 'step' : 'false') }) }
   }
+  function times() {
+    var w = $$('[data-when]'); $('[data-eve-at]').innerHTML = hm(eve); $('[data-at-0]').innerHTML = w[0].innerHTML = hm(eve - 30); $('[data-at-30]').innerHTML = hm(eve); w[1].innerHTML = hm(eve - 30) + '–' + hm(eve)
+    var x = $('[data-next]'); x.hidden = false; x.innerHTML = both('Seuraavan voit ottaa aikaisintaan huomenna klo&nbsp;', 'Take the next one tomorrow at&nbsp;') + hm(eve - 30) + both('.', ' at the earliest.') + ' '
+    $$('[data-eve]').forEach(function (b) { b.disabled = +b.dataset.eve < 0 ? eve <= EVE[0] : eve >= EVE[1] }); paint()
+  }
+  function taken(y) { if (y === !!last.y) return; last.y = y; use.classList.toggle('is-taken', y); take.disabled = y }
+  function hold() { cancelAnimationFrame(runs); clearTimeout(wake); runs = 0 }
+  function run(goal, ms) {
+    hold(); if (calm) { m = goal; paint(); return }
+    var from = m, t0 = 0
+    runs = requestAnimationFrame(function go(now) { t0 = t0 || now; var q = clamp((now - t0) / ms, 0, 1); m = from + (goal - from) * (ms > 4000 ? q : q * q * (3 - 2 * q)); paint(); runs = q < 1 ? requestAnimationFrame(go) : 0; if (!runs) tell() })
+  }
+  function tell() { $('[data-u-say]').textContent = m > 29.5 ? (root.lang === 'fi' ? '30 minuuttia, klo ' : '30 minutes, ') + hms(eve) : '' }
+  function start() { hold(); taken(true); $('[data-u-say]').textContent = root.lang === 'fi' ? 'Kapseli on otettu.' : 'The capsule is taken.'; if (calm) run(30, 0); else wake = setTimeout(function () { run(30, 9000) }, 1700) }
+  function again() { var was = d.activeElement === take || d.activeElement === $('[data-u-again]'); hold(); if (!m) { taken(false); if (was) take.focus({ preventScroll: true }); return } var ms = 300 + m * 20; run(0, ms); wake = setTimeout(function () { if (m < .05) { m = 0; paint(); taken(false); if (was) take.focus({ preventScroll: true }) } }, calm ? 0 : ms + 60) }
+  take.addEventListener('click', start); $('[data-u-again]').addEventListener('click', again)
+  line.addEventListener('input', function () { hold(); m = +line.value; paint(); if (!m) taken(false) })
+  line.addEventListener('change', tell)
+  line.addEventListener('keydown', function (e) { var by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key]; if (!by) return; e.preventDefault(); hold(); m = clamp(Math.round(m) + by, 0, 30); paint(); if (!m) taken(false) })
+  steps.forEach(function (e) { e.addEventListener('click', function () { var g = +e.dataset.step; if (!g) { if (last.y) again(); else start() } else run(g, 300 + Math.abs(g - m) * 60) }) })
+  /* the two buttons of the time; held down they go on by themselves */
+  $$('[data-eve]').forEach(function (b) {
+    var by = +b.dataset.eve, rep = 0
+    function step() { eve = clamp(eve + by, EVE[0], EVE[1]); times() }
+    function off() { clearTimeout(rep) }
+    b.addEventListener('click', function (e) { if (last.held) { last.held = false; return } step() })
+    b.addEventListener('pointerdown', function () { off(); last.held = false; rep = setTimeout(function more() { last.held = true; step(); rep = setTimeout(more, 140) }, 450) })
+    ;['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { b.addEventListener(n, off) })
+  })
+  /* pull the picture sideways: its whole width is the half hour */
+  ;(function () {
+    var x0 = null, m0 = 0, on = false
+    ubox.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button')) return; x0 = e.clientX; m0 = m; on = false })
+    ubox.addEventListener('pointermove', function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; if (!on) { if (Math.abs(dx) < 8) return; on = true; hold(); ubox.setPointerCapture(e.pointerId); use.classList.add('is-pulled') }
+      m = clamp(m0 + dx / Math.min(ubox.clientWidth, 640) * 30, 0, 30); paint(); if (!m) taken(false)
+    })
+    ;['pointerup', 'pointercancel'].forEach(function (n) { ubox.addEventListener(n, function () { x0 = null; use.classList.remove('is-pulled'); if (on) tell(); on = false }) })
+  })()
+  use.classList.add('is-live'); times()
 
   /* the head and the buy bar take the light of the part of the page they stand on */
   var head = $('[data-head]'), hcap = $('[data-head-cap]'), bar = $('[data-bar]'), parts = $$('[data-tone]').filter(function (e) { return e.tagName === 'SECTION' }), mains = $$('[data-main-cap]'), foot = $('[data-foot]')
@@ -1161,7 +1274,7 @@ div.pack{cursor:default}
   }
 
   var tick = false
-  function frame() { tick = false; clock(); chrome(); films(); talkFrame() }
+  function frame() { tick = false; chrome(); films(); talkFrame() }
   function ask() { if (!tick) { tick = true; requestAnimationFrame(frame) } }
   window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', ask)
   d.addEventListener('visibilitychange', ask)

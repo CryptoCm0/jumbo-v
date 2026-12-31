@@ -80,7 +80,7 @@ s{text-decoration-thickness:1.5px;text-decoration-color:var(--red)}
 .seal-s .i{width:16px;height:16px}
 .seal-l{width:23%;aspect-ratio:1;height:auto;container-type:inline-size;box-shadow:0 0 0 4px rgba(245,248,251,.9)}
 .seal-l .i{width:42cqw;height:42cqw;margin-top:2cqw}
-.seal-l b{font-size:19cqw;margin-top:2cqw}
+.seal-l b{font-size:max(12px,19cqw);margin-top:2cqw}
 @keyframes shake{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(-11deg)}88%{transform:rotate(9deg)}91%{transform:rotate(-6deg)}94%{transform:rotate(4deg)}97%{transform:rotate(-1deg)}}
 .is-still .seal,.is-still [data-main-cap] span::after{animation:none}
 
@@ -296,15 +296,15 @@ html .u-short{display:none}
 .min{display:flex;align-items:flex-end;margin:clamp(12px,2.6svh,28px) 0 clamp(4px,1svh,12px);font-size:clamp(84px,17svh,168px);font-weight:500;line-height:.86;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .min small{display:flex;flex-direction:column;gap:.3em;margin:0 0 .28em .7em;font-size:clamp(20px,.17em,26px);line-height:1;letter-spacing:-.01em}
 .min b{font-weight:400;font-size:.86em;letter-spacing:0;white-space:nowrap}
-.use-line input{--p:0%;--track:linear-gradient(90deg,var(--label) var(--p),rgba(245,248,251,.34) var(--p));--pill:linear-gradient(90deg,var(--red) 50%,var(--black) 50%);appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;touch-action:pan-y}
-.use-line input:active{cursor:grabbing}
-.use-line input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--track)}
-.use-line input::-moz-range-track{height:4px;border-radius:2px;background:var(--track)}
-.use-line input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:28px;margin-top:-12px;border:0;border-radius:14px;background:var(--pill);box-shadow:0 0 0 1.5px rgba(245,248,251,.75)}
-.use-line input::-moz-range-thumb{width:56px;height:28px;border:0;border-radius:14px;background:var(--pill);box-shadow:0 0 0 1.5px rgba(245,248,251,.75)}
-.use-line input:focus-visible{outline:0}
-.use-line input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--label);outline-offset:4px}
-.use-line input:focus-visible::-moz-range-thumb{outline:3px solid var(--label);outline-offset:4px}
+.use-line input,.way input{--p:0%;--track:linear-gradient(90deg,var(--label) var(--p),rgba(245,248,251,.34) var(--p));--pill:linear-gradient(90deg,var(--red) 50%,var(--black) 50%);appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+:is(.use-line,.way) input:active{cursor:grabbing}
+:is(.use-line,.way) input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--track)}
+:is(.use-line,.way) input::-moz-range-track{height:4px;border-radius:2px;background:var(--track)}
+:is(.use-line,.way) input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:28px;margin-top:-12px;border:0;border-radius:14px;background:var(--pill);box-shadow:0 0 0 1.5px rgba(245,248,251,.75)}
+:is(.use-line,.way) input::-moz-range-thumb{width:56px;height:28px;border:0;border-radius:14px;background:var(--pill);box-shadow:0 0 0 1.5px rgba(245,248,251,.75)}
+:is(.use-line,.way) input:focus-visible{outline:0}
+:is(.use-line,.way) input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--label);outline-offset:4px}
+:is(.use-line,.way) input:focus-visible::-moz-range-thumb{outline:3px solid var(--label);outline-offset:4px}
 .use-ends{display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-top:-6px;font-size:16px;font-variant-numeric:tabular-nums}
 .use-ends .link{min-height:40px;font-size:16px;visibility:hidden}
 .is-taken .use-ends .link{visibility:visible}
@@ -329,6 +329,15 @@ html .u-short{display:none}
 .leg-text{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;height:100%}
 .leg-text h2{max-width:8.6em}
 .leg-text .lead{max-width:22em;margin-top:22px;color:#D5DFE8}
+/* the line under the films, for the row that is swiped: the capsule, and the names of its five stops */
+.way{display:none}
+.way input{position:relative;z-index:1}
+.way input::-webkit-slider-thumb{width:48px;height:24px;margin-top:-10px;border-radius:12px}
+.way input::-moz-range-thumb{width:48px;height:24px;border-radius:12px}
+.way-stops{display:flex;justify-content:space-between;margin-top:-12px}
+.way-stops button{position:relative;appearance:none;min-width:48px;min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:14px;line-height:1.2;text-align:center;cursor:pointer;opacity:.78;-webkit-tap-highlight-color:transparent}
+.way-stops button::before{content:'';position:absolute;left:50%;top:-16px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--label)}
+.way-stops button[aria-current="step"]{opacity:1;text-decoration:underline;text-decoration-color:#E5303B;text-decoration-thickness:2px;text-underline-offset:.4em}
 .in>.small{color:#A9BACA;text-wrap:pretty;max-width:calc(46em + max(clamp(20px,4vw,48px),calc(50% - 640px))*2);margin-top:24px}
 
 /* 7 */
@@ -370,13 +379,19 @@ html .u-short{display:none}
 .faq details p{max-width:38em;padding:0 52px 26px 0;color:#C6D3DF}
 
 /* foot */
-.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);padding-top:56px;padding-bottom:64px;background:var(--night);color:#C6D3DF;font-size:15px;line-height:1.5}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:clamp(24px,5vw,72px);padding-top:56px;padding-bottom:64px;background:var(--night);color:#C6D3DF;font-size:15px;line-height:1.5}
 .foot img{width:100px;height:auto}
 .foot-text p{max-width:46em}
 .foot-text p+p{margin-top:10px}
 .foot-text a{display:inline-block;padding:10px 0}
 .foot-nav{display:grid;align-content:start}
 .foot-nav a{padding:9px 0;text-decoration:none}
+.foot-nav{justify-items:start}
+/* the way out of a contract is to be found at once: the law asks for it */
+.foot-shop{grid-column:4;grid-row:1}
+.foot .undo{grid-column:4;grid-row:1;align-self:end;justify-self:start;margin-bottom:4px;padding:10px 20px 11px;border-radius:22px;text-decoration:none;box-shadow:inset 0 0 0 1.5px rgba(245,248,251,.6);color:var(--label);white-space:nowrap}
+@media (hover:hover){.foot .undo:hover{background:var(--label);color:var(--ink)}}
+.facts a,.faq p a{display:inline-block;padding:9px 0;margin:-9px 0}
 
 /* the bar at the foot of phones */
 .bar{display:none}
@@ -427,6 +442,9 @@ html .u-short{display:none}
 .cart-sum .sum dt{opacity:1}
 .cart-note{margin-top:20px;padding:16px 20px;border-radius:18px;background:var(--snow)}
 .cart-lost{margin:0 0 28px}
+.cart-terms{margin-top:16px;font-size:15px;line-height:1.4;text-wrap:pretty}
+.cart-terms a{position:relative;white-space:nowrap}
+.cart-terms a::after{content:'';position:absolute;inset:-11px -8px}          /* room for a finger, without pushing the lines apart */
 
 @media (max-width:1330px){
   .head-in{gap:26px}
@@ -531,7 +549,10 @@ html .u-short{display:none}
   .men{grid-template-columns:minmax(0,1fr);gap:44px}
   .men li{max-width:560px}
   .faq details p{padding-right:0}
-  .foot{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:120px}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:120px}
+  .foot>img,.foot-text,.foot .undo{grid-column:1/-1}
+  .foot-shop{grid-column:auto;grid-row:auto}
+  .foot .undo{grid-row:auto;margin-bottom:0}
   .bar{position:fixed;inset:auto 0 0;z-index:30;display:block;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--sky);color:var(--ink);visibility:hidden;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s,background-color .3s}
   .bar[data-tone="night"]{background:var(--night);color:var(--label)}
   .bar.is-on{visibility:visible;transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .3s}
@@ -543,6 +564,23 @@ html .u-short{display:none}
   .men .tile{aspect-ratio:4/5}
   .heaps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .leg-film{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+}
+/* a phone held upright: the five scenes side by side. --fh is the height of the film; the line with the capsule stands under it, over the words. Without scripts they stay one under the other */
+@media (max-width:860px) and (orientation:portrait){
+  .js .in{--fh:min(125vw,50svh);padding-top:16px}
+  .js .legs{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .js .legs::-webkit-scrollbar{display:none}
+  .js .leg{flex:0 0 100%;min-width:0;padding-bottom:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .js .leg-film{width:min(100%,var(--fh));max-width:none;height:var(--fh);aspect-ratio:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+  .js .leg:nth-child(5) video{object-fit:contain}          /* the whole man, from head to foot */
+  .js .leg-text{padding-top:92px}
+  .js .leg-text h2{font-size:clamp(26px,7.4vw,34px)}
+  .js .way{display:block;position:absolute;z-index:3;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);top:calc(var(--fh) + 16px)}
+  .js .in>.small{margin-top:28px}
+}
+/* on a tall phone the film is as wide as the screen: no fade at its sides */
+@media (max-width:860px) and (max-aspect-ratio:1/2){
+  .js .leg-film{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%);-webkit-mask-composite:source-over;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%);mask-composite:add}
 }
 @media (max-width:480px){
   .ice-buy .cap{width:100%}
@@ -589,12 +627,14 @@ html .u-short{display:none}
   .pack{padding-inline:16px}
   .pack b{font-size:17px}
   .bar-deal .clock>span:last-child{display:none}
-  .facts div{grid-template-columns:6.4em minmax(0,1fr)}
+  .pack .s.p{grid-area:3/3}          /* beside the capsules: over them it would lie on the free bottle's line */
+  .pack .s .nb{display:block}
+  .facts div{grid-template-columns:7.3em minmax(0,1fr)}
 }
 /* a phone on its side */
 @media (max-height:480px) and (min-aspect-ratio:1/1){
-  :root{--xb:36px}
-  .xbar{display:flex;gap:10px;min-height:36px;padding-block:4px}
+  :root{--xb:40px}
+  .xbar{display:flex;gap:10px;min-height:40px;padding-block:4px}
   .ice{display:block;height:auto;min-height:0}
   .hero{min-height:max(330px,calc(100svh - var(--xb)));padding-bottom:14px}
   .last{min-height:max(330px,100svh);padding-bottom:20px}
@@ -608,7 +648,7 @@ html .u-short{display:none}
   .head-end{flex:1 1 auto;gap:10px;margin-left:-8px;justify-content:space-between}
   .talk,.ingr,.post,.faq{scroll-margin-top:24px}
   .talk-film{scroll-margin-top:8px}
-  .ice-text{padding-top:62px}
+  .ice-text{padding-top:58px}
   .ice-text h1{font-size:clamp(25px,3.6vw,32px);line-height:1.06}
   .ice-text .lead{max-width:22em;font-size:16px;line-height:1.35;margin-top:5px}
   .ice-text .ticks{margin-top:6px;font-size:16px;line-height:1.25}
@@ -674,7 +714,7 @@ html .u-short{display:none}
   .talk-box .loud .cap-b{width:46px;padding:0;border-radius:23px;background:linear-gradient(180deg,#DB2430 0,#CF1420 38%,#BC101B 100%)}
 }
 /* the narrowest phones: the time stands above its step */
-@media (max-width:350px){.steps li{grid-template-columns:minmax(0,1fr)}.steps .at{grid-row:auto}}
+@media (max-width:350px){.steps li{grid-template-columns:minmax(0,1fr)}.steps .at{grid-row:auto}.way-stops button{min-width:42px;font-size:13px}}
 </style>
 <link rel="preload" as="image" href="img/hero-poster-m.webp" media="(max-width: 860px) and (orientation: portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/hero-poster.jpg" media="not all and (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <noscript><style>video[data-poster]::-webkit-media-controls{display:none!important}video[data-poster="img/capsule-first.jpg"]{background:url(img/capsule-first.jpg) center/cover!important}video[data-poster="img/couple-first.jpg"]{background:url(img/couple-first.jpg) center/cover!important}video[data-poster="img/envelope-last.jpg"]{background:url(img/envelope-last.jpg) center/cover!important}video[data-poster="img/envelope-sq-last.jpg"]{background:url(img/envelope-sq-last.jpg) center/cover!important}video[data-poster="img/in-1.jpg"]{background:url(img/in-1.jpg) center/cover!important}video[data-poster="img/in-2.jpg"]{background:url(img/in-2.jpg) center/cover!important}video[data-poster="img/in-3.jpg"]{background:url(img/in-3.jpg) center/cover!important}video[data-poster="img/in-4.jpg"]{background:url(img/in-4.jpg) center/cover!important}video[data-poster="img/in-5.jpg"]{background:url(img/in-5.jpg) center/cover!important}video[data-poster="img/man30-first.jpg"]{background:url(img/man30-first.jpg) center/cover!important}video[data-poster="img/man35-first.jpg"]{background:url(img/man35-first.jpg) center/cover!important}video[data-poster="img/man68-first.jpg"]{background:url(img/man68-first.jpg) center/cover!important}video[data-poster="img/night.jpg"]{background:url(img/night.jpg) center/cover!important}video[data-poster="img/palm-last.jpg"]{background:url(img/palm-last.jpg) center/cover!important}video[data-poster="img/xmas.jpg"]{background:url(img/xmas.jpg) center/cover!important}.ice .scene>video{background:url(img/hero-poster.jpg) center/cover}</style></noscript>
@@ -726,13 +766,15 @@ html .u-short{display:none}
       <li><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg><span class="fi" lang="fi"><span class="nb">L-arginiinia</span> ja seitsemää kasvia</span><span class="en" lang="en"><span class="nb">L-arginine</span> and seven plants</span></li>
       <li><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg><span class="fi" lang="fi">Ilmainen toimitus merkitsemättömässä kuoressa</span><span class="en" lang="en">Free delivery in a plain envelope</span></li>
     </ul>
-    <div class="offer" data-xmas><span class="seal"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><p><b><span class="fi" lang="fi">Osta 2 purkkia, saat kolmannen ilmaiseksi</span><span class="en" lang="en">Buy 2 bottles, get the third free</span></b> <span class="was"><s><span class="sr"><span class="fi" lang="fi">Erikseen</span><span class="en" lang="en">Separately</span> </span><span class="fi" lang="fi">179,97&nbsp;€</span><span class="en" lang="en">€179.97</span></s> <span class="fi" lang="fi">Säästät</span><span class="en" lang="en">You save</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></span></p></div>
+    <div class="offer" data-xmas><span class="seal"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><p><b><span class="fi" lang="fi">Osta 2 purkkia, saat kolmannen ilmaiseksi</span><span class="en" lang="en">Buy 2 bottles, get the third free</span></b> <span class="was"><s><span class="sr"><span class="fi" lang="fi">Erikseen</span><span class="en" lang="en">Separately</span> </span><span class="fi" lang="fi">179,97&nbsp;€</span><span class="en" lang="en">€179.97</span></s> <span class="nb"><span class="fi" lang="fi">Säästät</span><span class="en" lang="en">You save</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></span></span></p></div>
     <div class="ice-buy" data-xmas>
       <button type="button" class="cap" data-add="3" data-main-cap><span class="cap-a"><span class="fi" lang="fi">Lisää 3&nbsp;purkkia</span><span class="en" lang="en">Add 3&nbsp;bottles</span></span><span class="cap-b"><span class="fi" lang="fi">119,98&nbsp;€</span><span class="en" lang="en">€119.98</span></span></button>
       <button type="button" class="link" data-add="1"><span class="fi" lang="fi">Tai yksi purkki</span><span class="en" lang="en">Or one bottle</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></button>
     </div>
+    <div class="offer" data-after><p><b><span class="fi" lang="fi">Osta 2 purkkia ja säästä 7,20&nbsp;€</span><span class="en" lang="en">Buy 2 bottles and save €7.20</span></b> <span class="was"><span class="fi" lang="fi">Yhden purkin hinnaksi tulee 56,39&nbsp;€</span><span class="en" lang="en">That makes €56.39 a bottle</span></span></p></div>
     <div class="ice-buy" data-after>
-      <button type="button" class="cap" data-add="1" data-main-cap><span class="cap-a"><span class="fi" lang="fi">Lisää 1&nbsp;purkki</span><span class="en" lang="en">Add 1&nbsp;bottle</span></span><span class="cap-b"><span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></span></button>
+      <button type="button" class="cap" data-add="2" data-main-cap><span class="cap-a"><span class="fi" lang="fi">Lisää 2&nbsp;purkkia</span><span class="en" lang="en">Add 2&nbsp;bottles</span></span><span class="cap-b"><span class="fi" lang="fi">112,78&nbsp;€</span><span class="en" lang="en">€112.78</span></span></button>
+      <button type="button" class="link" data-add="1"><span class="fi" lang="fi">Tai yksi purkki</span><span class="en" lang="en">Or one bottle</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></button>
     </div>
   </div>
   <button type="button" class="link films" data-films><span data-films-on><span class="fi" lang="fi">Pysäytä videot</span><span class="en" lang="en">Pause videos</span></span><span data-films-off hidden><span class="fi" lang="fi">Toista videot</span><span class="en" lang="en">Play videos</span></span></button>
@@ -750,6 +792,7 @@ html .u-short{display:none}
     <div class="stage" data-stage>
       <div class="view is-on" data-view="0" data-packs>
         <img class="is-on" data-pack="3" src="img/pack-3.jpg" srcset="img/pack-3-m.webp 1200w, img/pack-3.jpg 1800w" sizes="(max-width: 860px) 90vw, 50vw" width="1800" height="1800" alt="Kolme Jumbo V -purkkia, kolmannessa punainen lahjanauha" data-fi-alt="Kolme Jumbo V -purkkia, kolmannessa punainen lahjanauha" data-en-alt="Three Jumbo V bottles, the third with a red gift ribbon" data-tr="alt">
+        <img data-pack="2" src="img/pack-2.jpg" srcset="img/pack-2-m.webp 1200w, img/pack-2.jpg 1800w" sizes="(max-width: 860px) 90vw, 50vw" width="1800" height="1800" alt="Kaksi Jumbo V -purkkia" data-fi-alt="Kaksi Jumbo V -purkkia" data-en-alt="Two Jumbo V bottles" loading="lazy" data-tr="alt">
         <img data-pack="1" src="img/pack-1.jpg" srcset="img/pack-1-m.webp 1200w, img/pack-1.jpg 1800w" sizes="(max-width: 860px) 90vw, 50vw" width="1800" height="1800" alt="Yksi Jumbo V -purkki" data-fi-alt="Yksi Jumbo V -purkki" data-en-alt="One Jumbo V bottle" loading="lazy" data-tr="alt">
         <span class="sq" data-seal><span class="seal seal-l"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><b><span class="fi" lang="fi">Ilmainen</span><span class="en" lang="en">Free</span></b></span></span>
       </div>
@@ -772,7 +815,11 @@ html .u-short{display:none}
       <label class="pack is-on"><input type="radio" name="pack" value="3" checked><span class="tag"><span class="fi" lang="fi">Säästät 59,99&nbsp;€</span><span class="en" lang="en">You save €59.99</span></span><span class="minis" aria-hidden="true"><img src="img/mini.webp" width="97" height="200" alt=""><img src="img/mini.webp" width="97" height="200" alt=""><img src="img/mini-gift.webp" width="96" height="200" alt=""></span><b><span class="fi" lang="fi">2&nbsp;purkkia <span class="nb plus">+&nbsp;<svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>&nbsp;1&nbsp;ilmaiseksi</span></span><span class="en" lang="en">2&nbsp;bottles <span class="nb plus">+&nbsp;<svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>&nbsp;1&nbsp;free</span></span></b><b class="p"><span class="fi" lang="fi">119,98&nbsp;€</span><span class="en" lang="en">€119.98</span></b><span class="s"><span class="fi" lang="fi">36 kapselia, <span class="nb">39,99&nbsp;€ / purkki</span></span><span class="en" lang="en">36 capsules, <span class="nb">€39.99 / bottle</span></span></span><span class="s p"><s><span class="sr"><span class="fi" lang="fi">Erikseen</span><span class="en" lang="en">Separately</span> </span><span class="fi" lang="fi">179,97&nbsp;€</span><span class="en" lang="en">€179.97</span></s></span></label>
       <label class="pack"><input type="radio" name="pack" value="1"><span class="minis" aria-hidden="true"><img src="img/mini.webp" width="97" height="200" alt=""></span><b><span class="fi" lang="fi">1&nbsp;purkki</span><span class="en" lang="en">1&nbsp;bottle</span></b><b class="p"><span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></b><span class="s"><span class="fi" lang="fi">12 kapselia</span><span class="en" lang="en">12 capsules</span></span></label>
     </fieldset>
-    <div class="packs" data-after><div class="pack is-on"><span class="minis" aria-hidden="true"><img src="img/mini.webp" width="97" height="200" alt=""></span><b><span class="fi" lang="fi">1&nbsp;purkki</span><span class="en" lang="en">1&nbsp;bottle</span></b><b class="p"><span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></b><span class="s"><span class="fi" lang="fi">12 kapselia</span><span class="en" lang="en">12 capsules</span></span></div></div>
+    <fieldset class="packs" data-after>
+      <legend><span class="fi" lang="fi">Valitse määrä</span><span class="en" lang="en">Choose the amount</span></legend>
+      <label class="pack is-on"><input type="radio" name="pack-after" value="2" checked><span class="tag"><span class="fi" lang="fi">Säästät 7,20&nbsp;€</span><span class="en" lang="en">You save €7.20</span></span><span class="minis" aria-hidden="true"><img src="img/mini.webp" width="97" height="200" alt=""><img src="img/mini.webp" width="97" height="200" alt=""></span><b><span class="fi" lang="fi">2&nbsp;purkkia</span><span class="en" lang="en">2&nbsp;bottles</span></b><b class="p"><span class="fi" lang="fi">112,78&nbsp;€</span><span class="en" lang="en">€112.78</span></b><span class="s"><span class="fi" lang="fi">24 kapselia, <span class="nb">56,39&nbsp;€ / purkki</span></span><span class="en" lang="en">24 capsules, <span class="nb">€56.39 / bottle</span></span></span><span class="s p"><s><span class="sr"><span class="fi" lang="fi">Erikseen</span><span class="en" lang="en">Separately</span> </span><span class="fi" lang="fi">119,98&nbsp;€</span><span class="en" lang="en">€119.98</span></s></span></label>
+      <label class="pack"><input type="radio" name="pack-after" value="1"><span class="minis" aria-hidden="true"><img src="img/mini.webp" width="97" height="200" alt=""></span><b><span class="fi" lang="fi">1&nbsp;purkki</span><span class="en" lang="en">1&nbsp;bottle</span></b><b class="p"><span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></b><span class="s"><span class="fi" lang="fi">12 kapselia</span><span class="en" lang="en">12 capsules</span></span></label>
+    </fieldset>
     <button type="button" class="cap cap-w" data-add data-main-cap><span class="cap-a" data-add-now><span class="fi" lang="fi">Lisää 3&nbsp;purkkia</span><span class="en" lang="en">Add 3&nbsp;bottles</span></span><span class="cap-b" data-price-now><span class="fi" lang="fi">119,98&nbsp;€</span><span class="en" lang="en">€119.98</span></span></button>
     <p class="ends" data-xmas><span><span class="fi" lang="fi">Joulutarjous päättyy 6.1.</span><span class="en" lang="en">The Christmas deal ends on 6 January</span></span> <span class="clock" data-clock aria-hidden="true" hidden><span><b data-c="d"></b> <span class="fi" lang="fi">pv</span><span class="en" lang="en">d</span></span> <span><b data-c="h"></b> <span class="fi" lang="fi">t</span><span class="en" lang="en">h</span></span> <span><b data-c="m"></b> min</span> <span><b data-c="s"></b> s</span></span></p>
     <ul class="ticks">
@@ -875,8 +922,10 @@ html .u-short{display:none}
   </div>
 </section>
 
-<!-- 6. inside the body: five films, one for every step of the way. Their ground is the page's own night blue, so they have no edge -->
+<!-- 6. inside the body: five films, one for every step of the way. Their ground is the page's own night blue, so they have no edge.
+     On a phone held upright they lie side by side and are swiped; the capsule goes along its line with them (way() in jv.js) -->
 <section class="in" id="kehossa" data-tone="night" aria-label="Kapselin matka kehossa" data-fi-aria-label="Kapselin matka kehossa" data-en-aria-label="The way of the capsule through the body" data-tr="aria-label">
+  <div class="legs" data-legs>
   <div class="leg">
     <div class="leg-film"><video data-film data-once muted playsinline preload="none" data-poster="img/in-1.jpg" data-poster-m="img/in-1-m.webp" aria-label="Animaatio: kapseli laskeutuu ruokatorvea pitkin mahalaukkuun ja aukeaa" data-fi-aria-label="Animaatio: kapseli laskeutuu ruokatorvea pitkin mahalaukkuun ja aukeaa" data-en-aria-label="Animation: the capsule goes down the gullet into the stomach and opens" data-tr="aria-label"><source src="film/in-1-s.mp4" type="video/mp4" media="(max-width: 860px) and (orientation: portrait)"><source src="film/in-1.mp4" type="video/mp4"></video></div>
     <div class="leg-text wrap"><h2><span class="fi" lang="fi">Kapseli avautuu mahalaukussa</span><span class="en" lang="en">The capsule opens in the stomach</span></h2><p class="lead"><span class="fi" lang="fi">Kapseli kulkee ruokatorvea pitkin mahalaukkuun. Sen kuori pehmenee, aukeaa ja vapauttaa ainesosat, jotka näkyvät tässä kultaisina pisteinä.</span><span class="en" lang="en">The capsule goes down the gullet into the stomach. Its shell softens, opens and releases the ingredients, shown here as golden points.</span></p></div>
@@ -897,6 +946,11 @@ html .u-short{display:none}
     <div class="leg-film"><video data-film loop muted playsinline preload="none" data-poster="img/in-5.jpg" data-poster-m="img/in-5-m.webp" aria-label="Animaatio: veri virtaa sydämestä valtimoita pitkin päähän, käsiin ja jalkoihin" data-fi-aria-label="Animaatio: veri virtaa sydämestä valtimoita pitkin päähän, käsiin ja jalkoihin" data-en-aria-label="Animation: blood runs from the heart along the arteries to the head, the hands and the feet" data-tr="aria-label"><source src="film/in-5-s.mp4" type="video/mp4" media="(max-width: 860px) and (orientation: portrait)"><source src="film/in-5.mp4" type="video/mp4"></video></div>
     <div class="leg-text wrap"><h2><span class="fi" lang="fi">Veri kiertää koko kehon</span><span class="en" lang="en">The blood goes round the whole body</span></h2><p class="lead"><span class="fi" lang="fi">Valtimot haarautuvat yhä ohuemmiksi ja vievät verta päähän, käsiin ja jalkoihin asti.</span><span class="en" lang="en">The arteries branch into thinner and thinner ones and take blood all the way to the head, the hands and the feet.</span></p></div>
   </div>
+  </div>
+  <div class="way" data-way role="group" aria-label="Valitse kohta" data-fi-aria-label="Valitse kohta" data-en-aria-label="Choose a place" data-tr="aria-label">
+    <input type="range" min="0" max="100" step="0.1" value="0" data-way-line aria-label="Kapselin paikka kehossa" data-fi-aria-label="Kapselin paikka kehossa" data-en-aria-label="Where the capsule is in the body" data-tr="aria-label">
+    <div class="way-stops"><button type="button" data-stop="0" aria-current="step"><span class="fi" lang="fi">Mahalaukku</span><span class="en" lang="en">Stomach</span></button><button type="button" data-stop="1" aria-current="false"><span class="fi" lang="fi">Ohutsuoli</span><span class="en" lang="en">Intestine</span></button><button type="button" data-stop="2" aria-current="false"><span class="fi" lang="fi">Veri</span><span class="en" lang="en">Blood</span></button><button type="button" data-stop="3" aria-current="false"><span class="fi" lang="fi">Sydän</span><span class="en" lang="en">Heart</span></button><button type="button" data-stop="4" aria-current="false"><span class="fi" lang="fi">Keho</span><span class="en" lang="en">Body</span></button></div>
+  </div>
   <p class="small wrap"><span class="fi" lang="fi">Animaatio näyttää, miten nielty kapseli yleensä kulkee kehossa. Se ei ole tutkimustulos Jumbo&nbsp;V:stä.</span><span class="en" lang="en">The animation shows how a swallowed capsule normally travels through the body. It is not a test result for Jumbo&nbsp;V.</span></p>
 </section>
 
@@ -906,7 +960,7 @@ html .u-short{display:none}
   <div class="wrap who-in">
     <h2><span class="fi" lang="fi">Kenelle Jumbo&nbsp;V on</span><span class="en" lang="en">Who Jumbo&nbsp;V is for</span></h2>
     <ul class="men">
-      <li><video class="tile" data-film muted loop playsinline preload="none" data-poster="img/man35-first.jpg" data-poster-m="img/man35-first-m.webp" width="864" height="1080" aria-label="Mies napittaa paidan hihaa eteisessä, Jumbo V -purkki lipaston päällä" data-fi-aria-label="Mies napittaa paidan hihaa eteisessä, Jumbo V -purkki lipaston päällä" data-en-aria-label="A man does up his shirt cuff in the hallway, a Jumbo V bottle on the cabinet" data-tr="aria-label"><source src="film/man35.mp4" type="video/mp4"></video><h3><span class="fi" lang="fi">18–75-vuotiaille miehille</span><span class="en" lang="en">Men aged 18 to 75</span></h3><p><span class="fi" lang="fi">Ei alle 18-vuotiaille eikä naisille.</span><span class="en" lang="en">Not for anyone under 18, and not for women.</span></p></li>
+      <li><video class="tile" data-film muted loop playsinline preload="none" data-poster="img/man35-first.jpg" data-poster-m="img/man35-first-m.webp" width="864" height="1080" aria-label="Mies napittaa paidan hihaa eteisessä, Jumbo V -purkki lipaston päällä" data-fi-aria-label="Mies napittaa paidan hihaa eteisessä, Jumbo V -purkki lipaston päällä" data-en-aria-label="A man does up his shirt cuff in the hallway, a Jumbo V bottle on the cabinet" data-tr="aria-label"><source src="film/man35.mp4" type="video/mp4"></video><h3><span class="fi" lang="fi"><span class="nb">18–75-vuotiaille</span> miehille</span><span class="en" lang="en">Men aged 18 to 75</span></h3><p><span class="fi" lang="fi">Ei alle <span class="nb">18-vuotiaille</span> eikä naisille.</span><span class="en" lang="en">Not for anyone under 18, and not for women.</span></p></li>
       <li><video class="tile" data-film data-once muted playsinline preload="none" data-poster="img/man30-first.jpg" data-poster-m="img/man30-first-m.webp" width="864" height="1080" aria-label="Nuori mies ottaa kapselin veden kanssa keittiössä" data-fi-aria-label="Nuori mies ottaa kapselin veden kanssa keittiössä" data-en-aria-label="A young man takes a capsule with water in the kitchen" data-tr="aria-label"><source src="film/man30.mp4" type="video/mp4"></video><h3><span class="fi" lang="fi">Ilman reseptiä</span><span class="en" lang="en">No prescription</span></h3><p><span class="fi" lang="fi">Jumbo&nbsp;V on ravintolisä, ei lääke. Sitä ei ole tarkoitettu sairauden hoitoon.</span><span class="en" lang="en">Jumbo&nbsp;V is a food supplement, not a medicine. It is not meant to treat any illness.</span></p></li>
       <li><video class="tile" data-film muted loop playsinline preload="none" data-poster="img/man68-first.jpg" data-poster-m="img/man68-first-m.webp" width="864" height="1080" aria-label="Vanhempi mies lukee purkin etikettiä pöydän ääressä" data-fi-aria-label="Vanhempi mies lukee purkin etikettiä pöydän ääressä" data-en-aria-label="An older man reads the label of the bottle at a table" data-tr="aria-label"><source src="film/man68.mp4" type="video/mp4"></video><h3><span class="fi" lang="fi">Kysy lääkäriltä, jos käytät lääkkeitä</span><span class="en" lang="en">Ask a doctor if you take medicine</span></h3><p><span class="fi" lang="fi">Tämä koskee erityisesti sydän-, verenpaine- ja verenohennuslääkkeitä. Lue ainesosat, jos sinulla on allergioita.</span><span class="en" lang="en">This matters most with heart, blood pressure and blood-thinning medicine. Read the ingredients if you have allergies.</span></p></li>
     </ul>
@@ -938,6 +992,7 @@ html .u-short{display:none}
       <div><dt><span class="fi" lang="fi">Iso-Britannia</span><span class="en" lang="en">United Kingdom</span></dt><dd><span class="fi" lang="fi">1–2 arkipäivää</span><span class="en" lang="en">1–2 working days</span></dd></div>
       <div><dt><span class="fi" lang="fi">Hinta</span><span class="en" lang="en">Price</span></dt><dd><span class="fi" lang="fi">Ilmainen</span><span class="en" lang="en">Free</span></dd></div>
       <div><dt><span class="fi" lang="fi">Tiliote</span><span class="en" lang="en">Bank statement</span></dt><dd><span class="fi" lang="fi">Kaupan nimeä ei mainita</span><span class="en" lang="en">The shop is not named</span></dd></div>
+      <div><dt><span class="fi" lang="fi">Peruuttaminen</span><span class="en" lang="en">Cancelling</span></dt><dd><a href="toimitusehdot.html#peruuttaminen"><span class="fi" lang="fi">14 päivän kuluessa</span><span class="en" lang="en">Within 14 days</span></a></dd></div>
     </dl>
   </div>
 </section>
@@ -952,8 +1007,10 @@ html .u-short{display:none}
     <details><summary><span class="fi" lang="fi">Onko vaikutus taattu?</span><span class="en" lang="en">Is the effect guaranteed?</span></summary><p><span class="fi" lang="fi">Ei. Vaikutus vaihtelee ihmisestä toiseen, eikä sitä voi taata. Tilauksella on 100&nbsp;% tyytyväisyystakuu.</span><span class="en" lang="en">No. The effect varies from person to person and cannot be guaranteed. Your order comes with a 100% satisfaction guarantee.</span></p></details>
     <details><summary><span class="fi" lang="fi">Näkeekö joku, mitä olen tilannut?</span><span class="en" lang="en">Can anyone see what I ordered?</span></summary><p><span class="fi" lang="fi">Ei kuoresta eikä tiliotteesta. Kuori on valkoinen tai ruskea ilman mainintaa sisällöstä, eikä kaupan nimeä mainita tiliotteessa.</span><span class="en" lang="en">Not from the envelope or the bank statement. The envelope is white or brown with no mention of the contents, and the shop is not named on the statement.</span></p></details>
     <details><summary><span class="fi" lang="fi">Kuinka nopeasti tilaus tulee?</span><span class="en" lang="en">How fast does the order arrive?</span></summary><p><span class="fi" lang="fi">Toimitus kestää 7&nbsp;arkipäivää ja <span class="nb">Iso-Britanniaan</span> 1–2&nbsp;arkipäivää. Toimitus on ilmainen.</span><span class="en" lang="en">Delivery takes 7 working days, or 1–2 working days to the United Kingdom. Delivery is free.</span></p></details>
+    <details><summary><span class="fi" lang="fi">Voinko peruuttaa tilauksen?</span><span class="en" lang="en">Can I cancel my order?</span></summary><p><span class="fi" lang="fi">Kyllä, 14&nbsp;päivän kuluessa siitä, kun olet saanut sen. Syytä ei tarvitse kertoa. Jos purkki tuli sinetöitynä ja olet avannut sinetin, sitä ei voi palauttaa.</span><span class="en" lang="en">Yes, within 14&nbsp;days of receiving it. You need not give a reason. If the bottle came sealed and you have broken the seal, it cannot be returned.</span> <a href="peruuta.html"><span class="fi" lang="fi">Peruuta sopimus tästä</span><span class="en" lang="en">Withdraw from contract here</span></a></p></details>
     <details data-xmas><summary><span class="fi" lang="fi">Miten saan kolmannen purkin ilmaiseksi?</span><span class="en" lang="en">How do I get the third bottle free?</span></summary><p><span class="fi" lang="fi">Kun ostoskorissa on kaksi maksettua purkkia, kolmas lisätään siihen ilmaiseksi. Sama toistuu jokaisen kahden purkin kohdalla. Voit ostaa myös yhden purkin hintaan 59,99&nbsp;€.</span><span class="en" lang="en">When your cart holds two paid bottles, the third is added free of charge. The same goes for every two bottles you pay for. You can also buy a single bottle for €59.99.</span></p></details>
-    <details data-xmas><summary><span class="fi" lang="fi">Milloin joulutarjous päättyy?</span><span class="en" lang="en">When does the Christmas deal end?</span></summary><p><span class="fi" lang="fi">Loppiaisena 6.1. klo 23.59 Suomen aikaa. Sen jälkeen ilmaista purkkia ei enää saa, ja yksi purkki maksaa 59,99&nbsp;€.</span><span class="en" lang="en">On 6 January at 23:59, Finnish time. After that there is no free bottle, and one bottle costs €59.99.</span></p></details>
+    <details data-xmas><summary><span class="fi" lang="fi">Milloin joulutarjous päättyy?</span><span class="en" lang="en">When does the Christmas deal end?</span></summary><p><span class="fi" lang="fi">Loppiaisena 6.1. klo 23.59 Suomen aikaa. Sen jälkeen ilmaista purkkia ei enää saa. Yksi purkki maksaa 59,99&nbsp;€ ja kaksi purkkia 112,78&nbsp;€.</span><span class="en" lang="en">On 6 January at 23:59, Finnish time. After that there is no free bottle. One bottle costs €59.99 and two bottles €112.78.</span></p></details>
+    <details data-after><summary><span class="fi" lang="fi">Mitä kaksi purkkia maksaa?</span><span class="en" lang="en">What do two bottles cost?</span></summary><p><span class="fi" lang="fi">Kaksi purkkia maksaa 112,78&nbsp;€, eli 56,39&nbsp;€ purkilta. Yksi purkki maksaa 59,99&nbsp;€. Sama hinta koskee jokaista kahta purkkia, jotka ovat ostoskorissa.</span><span class="en" lang="en">Two bottles cost €112.78, which is €56.39 a bottle. One bottle costs €59.99. The same goes for every two bottles in your cart.</span></p></details>
   </div>
 </section>
 
@@ -963,22 +1020,25 @@ html .u-short{display:none}
   <div class="ice-text wrap">
     <h2><span class="fi" lang="fi">Tilaa Jumbo&nbsp;V kotiin</span><span class="en" lang="en">Order Jumbo&nbsp;V to your home</span></h2>
     <p class="lead"><span class="fi" lang="fi">Toimitus on ilmainen, ja tilaus tulee merkitsemättömässä kuoressa.</span><span class="en" lang="en">Delivery is free, and the order comes in a plain, unmarked envelope.</span></p>
-    <div class="offer" data-xmas><span class="seal"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><p><b><span class="fi" lang="fi">Osta 2 purkkia, saat kolmannen ilmaiseksi</span><span class="en" lang="en">Buy 2 bottles, get the third free</span></b> <span class="was"><s><span class="sr"><span class="fi" lang="fi">Erikseen</span><span class="en" lang="en">Separately</span> </span><span class="fi" lang="fi">179,97&nbsp;€</span><span class="en" lang="en">€179.97</span></s> <span class="fi" lang="fi">Säästät</span><span class="en" lang="en">You save</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></span></p></div>
+    <div class="offer" data-xmas><span class="seal"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><p><b><span class="fi" lang="fi">Osta 2 purkkia, saat kolmannen ilmaiseksi</span><span class="en" lang="en">Buy 2 bottles, get the third free</span></b> <span class="was"><s><span class="sr"><span class="fi" lang="fi">Erikseen</span><span class="en" lang="en">Separately</span> </span><span class="fi" lang="fi">179,97&nbsp;€</span><span class="en" lang="en">€179.97</span></s> <span class="nb"><span class="fi" lang="fi">Säästät</span><span class="en" lang="en">You save</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></span></span></p></div>
     <div class="ice-buy" data-xmas>
       <button type="button" class="cap" data-add="3" data-main-cap><span class="cap-a"><span class="fi" lang="fi">Lisää 3&nbsp;purkkia</span><span class="en" lang="en">Add 3&nbsp;bottles</span></span><span class="cap-b"><span class="fi" lang="fi">119,98&nbsp;€</span><span class="en" lang="en">€119.98</span></span></button>
       <button type="button" class="link" data-add="1"><span class="fi" lang="fi">Tai yksi purkki</span><span class="en" lang="en">Or one bottle</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></button>
     </div>
+    <div class="offer" data-after><p><b><span class="fi" lang="fi">Osta 2 purkkia ja säästä 7,20&nbsp;€</span><span class="en" lang="en">Buy 2 bottles and save €7.20</span></b> <span class="was"><span class="fi" lang="fi">Yhden purkin hinnaksi tulee 56,39&nbsp;€</span><span class="en" lang="en">That makes €56.39 a bottle</span></span></p></div>
     <div class="ice-buy" data-after>
-      <button type="button" class="cap" data-add="1" data-main-cap><span class="cap-a"><span class="fi" lang="fi">Lisää 1&nbsp;purkki</span><span class="en" lang="en">Add 1&nbsp;bottle</span></span><span class="cap-b"><span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></span></button>
+      <button type="button" class="cap" data-add="2" data-main-cap><span class="cap-a"><span class="fi" lang="fi">Lisää 2&nbsp;purkkia</span><span class="en" lang="en">Add 2&nbsp;bottles</span></span><span class="cap-b"><span class="fi" lang="fi">112,78&nbsp;€</span><span class="en" lang="en">€112.78</span></span></button>
+      <button type="button" class="link" data-add="1"><span class="fi" lang="fi">Tai yksi purkki</span><span class="en" lang="en">Or one bottle</span> <span class="fi" lang="fi">59,99&nbsp;€</span><span class="en" lang="en">€59.99</span></button>
     </div>
   </div>
 </section>
 </main>
 
+<!-- the foot, the same on every page.  is nothing on the shop page and index.html on the others. The words of the last link are the law's own (Directive 2011/83, article 11a) -->
 <footer class="foot wrap" data-foot>
   <img src="img/logo-night.png" width="161" height="113" alt="Jumbo V">
   <div class="foot-text">
-    <p><span class="fi" lang="fi">Ravintolisä ei korvaa monipuolista ja tasapainoista ruokavaliota eikä terveellisiä elämäntapoja. Suositeltua vuorokausiannosta ei saa ylittää. Säilytä lasten ulottumattomissa. Vain yli 18-vuotiaille.</span><span class="en" lang="en">A food supplement does not replace a varied, balanced diet or a healthy lifestyle. Do not exceed the recommended daily dose. Keep out of reach of children. For people over 18 only.</span></p>
+    <p><span class="fi" lang="fi">Ravintolisä ei korvaa monipuolista ja tasapainoista ruokavaliota eikä terveellisiä elämäntapoja. Suositeltua vuorokausiannosta ei saa ylittää. Säilytä lasten ulottumattomissa. Vain yli <span class="nb">18-vuotiaille</span>.</span><span class="en" lang="en">A food supplement does not replace a varied, balanced diet or a healthy lifestyle. Do not exceed the recommended daily dose. Keep out of reach of children. For people over 18 only.</span></p>
     <p><a href="mailto:info@jumbo-v.com">info@jumbo-v.com</a></p>
   </div>
   <nav class="foot-nav" aria-label="Alaosan linkit" data-fi-aria-label="Alaosan linkit" data-en-aria-label="Footer links" data-tr="aria-label">
@@ -990,7 +1050,14 @@ html .u-short{display:none}
     <a href="#toimitus"><span class="fi" lang="fi">Toimitus</span><span class="en" lang="en">Delivery</span></a>
     <a href="#kysymykset"><span class="fi" lang="fi">Kysymykset</span><span class="en" lang="en">Questions</span></a>
   </nav>
+  <nav class="foot-nav foot-shop" aria-label="Kaupan tiedot" data-fi-aria-label="Kaupan tiedot" data-en-aria-label="About the shop" data-tr="aria-label">
+    <a href="yhteystiedot.html"><span class="fi" lang="fi">Yhteystiedot</span><span class="en" lang="en">Contact details</span></a>
+    <a href="toimitusehdot.html"><span class="fi" lang="fi">Toimitusehdot</span><span class="en" lang="en">Terms and conditions</span></a>
+    <a href="tietosuoja.html"><span class="fi" lang="fi">Tietosuoja</span><span class="en" lang="en">Privacy</span></a>
+  </nav>
+  <a class="undo" href="peruuta.html"><span class="fi" lang="fi">Peruuta sopimus tästä</span><span class="en" lang="en">Withdraw from contract here</span></a>
 </footer>
+
 
 <div class="bar" data-bar inert><p class="bar-deal" data-xmas><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span><span class="fi" lang="fi">Kolmas purkki ilmaiseksi</span><span class="en" lang="en">Third bottle free</span></span> <span class="clock" data-clock aria-hidden="true" hidden><span><b data-c="d"></b> <span class="fi" lang="fi">pv</span><span class="en" lang="en">d</span></span> <span><b data-c="h"></b> <span class="fi" lang="fi">t</span><span class="en" lang="en">h</span></span> <span><b data-c="m"></b> min</span> <span><b data-c="s"></b> s</span></span></p><button type="button" class="cap cap-w" data-add><span class="cap-a" data-add-now><span class="fi" lang="fi">Lisää 3&nbsp;purkkia</span><span class="en" lang="en">Add 3&nbsp;bottles</span></span><span class="cap-b" data-price-now><span class="fi" lang="fi">119,98&nbsp;€</span><span class="en" lang="en">€119.98</span></span></button></div>
 
@@ -998,54 +1065,66 @@ html .u-short{display:none}
   <div class="cart-head"><h2><span class="fi" lang="fi">Ostoskori</span><span class="en" lang="en">Cart</span></h2><button type="button" class="link" data-cart-close><span class="fi" lang="fi">Sulje</span><span class="en" lang="en">Close</span></button></div>
   <div class="cart-empty" data-cart-empty><p><span class="fi" lang="fi">Ostoskori on tyhjä.</span><span class="en" lang="en">Your cart is empty.</span></p><button type="button" class="link" data-cart-shop><span class="fi" lang="fi">Siirry tuotteeseen</span><span class="en" lang="en">Go to the product</span></button></div>
   <div class="cart-full" data-cart-full hidden>
-    <div class="meter" data-cart-hint data-xmas>
-      <ol aria-hidden="true"><li data-slot><img src="img/mini.webp" width="97" height="200" alt=""></li><li data-slot><img src="img/mini.webp" width="97" height="200" alt=""></li><li data-slot><img src="img/mini-gift.webp" width="96" height="200" alt=""><span class="seal seal-s"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span></li></ol>
+    <div class="meter" data-cart-hint>
+      <ol aria-hidden="true"><li data-slot><img src="img/mini.webp" width="97" height="200" alt=""></li><li data-slot><img src="img/mini.webp" width="97" height="200" alt=""></li><li data-slot data-xmas><img src="img/mini-gift.webp" width="96" height="200" alt=""><span class="seal seal-s"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span></li></ol>
       <p data-cart-hint-text></p>
       <button type="button" class="link" data-more data-cart-more><span class="fi" lang="fi">Lisää purkki</span><span class="en" lang="en">Add a bottle</span></button>
     </div>
-    <p class="cart-note cart-lost" data-cart-lost role="status" hidden><span class="fi" lang="fi">Joulutarjous on päättynyt, joten ilmainen purkki poistui korista.</span><span class="en" lang="en">The Christmas deal has ended, so the free bottle has left your cart.</span></p>
+    <p class="cart-note cart-lost" data-cart-lost role="status" hidden><span class="fi" lang="fi">Joulutarjous on päättynyt, joten ilmainen purkki poistui korista. Kaksi purkkia maksaa nyt 112,78&nbsp;€.</span><span class="en" lang="en">The Christmas deal has ended, so the free bottle has left your cart. Two bottles now cost €112.78.</span></p>
     <ul data-cart-lines></ul>
     <dl class="facts cart-sum"><div><dt><span class="fi" lang="fi">Toimitus</span><span class="en" lang="en">Delivery</span></dt><dd><span class="fi" lang="fi">Ilmainen</span><span class="en" lang="en">Free</span></dd></div><div class="save" data-cart-save-row><dt><span class="fi" lang="fi">Säästät</span><span class="en" lang="en">You save</span></dt><dd data-cart-save></dd></div><div class="sum"><dt><span class="fi" lang="fi">Yhteensä</span><span class="en" lang="en">Total</span></dt><dd data-cart-total></dd></div></dl>
     <button type="button" class="cap cap-w" data-checkout><span class="cap-a"><span class="fi" lang="fi">Siirry kassalle</span><span class="en" lang="en">Go to checkout</span></span><span class="cap-b" data-cart-total></span></button>
     <p class="cart-note" data-cart-note role="status" hidden><span class="fi" lang="fi">Kassa ei ole vielä auki.</span><span class="en" lang="en">The checkout is not open yet.</span></p>
+    <p class="cart-terms"><span class="fi" lang="fi">Voit peruuttaa tilauksen 14&nbsp;päivän kuluessa siitä, kun olet saanut sen.</span><span class="en" lang="en">You can cancel your order within 14&nbsp;days of receiving it.</span> <a href="toimitusehdot.html"><span class="fi" lang="fi">Toimitusehdot</span><span class="en" lang="en">Terms and conditions</span></a></p>
   </div>
 </dialog>
 
 <script>(function () {
   'use strict'
+  /* shared by the shop page and the pages about the shop (build.py puts it at the head of jv.js and doc.js): helpers and the language */
   var d = document, root = d.documentElement
   var $ = function (s, e) { return (e || d).querySelector(s) }
   var $$ = function (s, e) { return Array.prototype.slice.call((e || d).querySelectorAll(s)) }
+  function both(fi, en) { return '<span class="fi" lang="fi">' + fi + '</span><span class="en" lang="en">' + en + '</span>' }
+
+  /* a link to another page of the shop takes the language along (?lang=en), so that it holds even where the browser keeps nothing. turned() is what a page does besides when the language changes */
+  var ready = false, turned = function () {}
+  function lang(l) {
+    root.lang = l
+    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)) })
+    $$('[data-tr]').forEach(function (e) { e.dataset.tr.split(' ').forEach(function (a) { e.setAttribute(a, e.getAttribute('data-' + l + '-' + a)) }) })
+    $$('a[href*=".html"]:not([href*="://"])').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/\.html(\?lang=\w+)?/, '.html' + (l === 'en' ? '?lang=en' : ''))) })
+    var t = root.getAttribute('data-title-' + l); if (t) d.title = t
+    if (ready) turned()
+    try { localStorage.setItem('jv-lang', l) } catch (e) {}
+  }
+  $$('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang(b.dataset.lang)
+      if (/[?&]lang=/.test(location.search)) try { history.replaceState(null, '', location.pathname + (root.lang === 'en' ? '?lang=en' : '') + location.hash) } catch (e) {}          /* the address names the language that is shown */
+    })
+  })
+  var want = (/[?&]lang=(fi|en)\b/.exec(location.search) || [])[1]; try { want = want || localStorage.getItem('jv-lang') } catch (e) {}          /* a link can name the language: ?lang=en */
+  if (want === 'en') lang('en')
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)) }
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  /* the two choices: two bottles paid and one free, or one bottle. ONE is the price of a bottle.
-     The offer ends at one moment, the same for everyone; from then on one bottle is sold and nothing is free (over). LONG: how long the presenter's film is, with the offer and without it */
-  var PACKS = [{"id": "3", "paid": 2, "price": 119.98, "caps": 36, "fi": "Lisää 3&nbsp;purkkia", "en": "Add 3&nbsp;bottles"}, {"id": "1", "paid": 1, "price": 59.99, "caps": 12, "fi": "Lisää 1&nbsp;purkki", "en": "Add 1&nbsp;bottle"}], ONE = 59.99, LONG = {"fi": [58, 49], "en": [68, 57]}, END = Date.parse('2027-01-06T22:00:00Z'), over = root.classList.contains('deal-over')
+  /* what is sold: two bottles paid and one free, or one bottle. ONE is the price of a bottle.
+     The Christmas offer ends at one moment, the same for everyone; from then on (over) nothing is free, and two bottles together cost PAIR. LONG: how long the presenter's film is, with the offer and without it */
+  var PACKS = [{"id": "3", "paid": 2, "free": 1, "price": 119.98, "caps": 36, "fi": "Lisää 3&nbsp;purkkia", "en": "Add 3&nbsp;bottles"}, {"id": "1", "paid": 1, "free": 0, "price": 59.99, "caps": 12, "fi": "Lisää 1&nbsp;purkki", "en": "Add 1&nbsp;bottle"}, {"id": "2", "paid": 2, "free": 0, "price": 112.78, "caps": 24, "fi": "Lisää 2&nbsp;purkkia", "en": "Add 2&nbsp;bottles"}], ONE = 59.99, PAIR = 112.78, LONG = {"fi": [58, 49], "en": [68, 57]}, END = Date.parse('2027-01-06T22:00:00Z'), over = root.classList.contains('deal-over')
   var by = {}; PACKS.forEach(function (p) { by[p.id] = p })
   function digits(n, sep) { var a = n.toFixed(2).split('.'); return [a[0].replace(/\B(?=(\d{3})+(?!\d))/g, sep), a[1]] }
   var money = {
     fi: function (n) { return digits(n, '\u00a0').join(',') + '\u00a0€' },
     en: function (n) { return '€' + digits(n, ',').join('.') }
   }
-  function both(fi, en) { return '<span class="fi" lang="fi">' + fi + '</span><span class="en" lang="en">' + en + '</span>' }
   function price(n) { return both(money.fi(n), money.en(n)) }
 
-  /* language */
-  var ready = false
-  function lang(l) {
-    root.lang = l
-    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)) })
-    $$('[data-tr]').forEach(function (e) { e.dataset.tr.split(' ').forEach(function (a) { e.setAttribute(a, e.getAttribute('data-' + l + '-' + a)) }) })
-    if (ready) { if (talk.classList.contains('is-on')) { own = own || talk.classList.contains('is-quiet'); talkBack() } talkLong(); draw(); talkFrame() }          /* each language has its own film, of its own length; the silent one starts again in the new language */
-    try { localStorage.setItem('jv-lang', l) } catch (e) {}
-  }
-  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { lang(b.dataset.lang) }) })
-  var want = (/[?&]lang=(fi|en)\b/.exec(location.search) || [])[1]; try { want = want || localStorage.getItem('jv-lang') } catch (e) {}          /* a link can name the language: ?lang=en */
-  if (want === 'en') lang('en')
+  /* each language has its own film, of its own length; the silent one starts again in the new language */
+  turned = function () { if (talk.classList.contains('is-on')) { own = own || talk.classList.contains('is-quiet'); talkBack() } talkLong(); draw(); talkFrame(); wayPlace() }
 
   /* packs and gallery */
-  var now = over ? by['1'] : PACKS[0]
+  var now = over ? by['2'] : PACKS[0]
   function show(i) {
     $$('[data-view]').forEach(function (v) { v.classList.toggle('is-on', v.dataset.view === i) })
     $$('[data-show]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === i)) })
@@ -1056,7 +1135,7 @@ html .u-short{display:none}
     $$('.pack input').forEach(function (i) { var on = i.value === id; i.closest('.pack').classList.toggle('is-on', on); if (on) i.checked = true })
     $$('[data-pack]').forEach(function (m) { if (m.dataset.pack === id) m.loading = 'eager'; m.classList.toggle('is-on', m.dataset.pack === id) })
     $('[data-thumb-pack]').src = 'img/t-pack-' + id + '.jpg'
-    $$('[data-seal]').forEach(function (e) { e.hidden = now.paid < 2 })          /* the gift seal stands on the free bottle only */
+    $$('[data-seal]').forEach(function (e) { e.hidden = !now.free })          /* the gift seal stands on the free bottle only */
     $$('[data-price-now]').forEach(function (e) { e.innerHTML = price(now.price) })
     $$('[data-add-now]').forEach(function (e) { e.innerHTML = both(now.fi, now.en) })
     show('0')
@@ -1064,28 +1143,32 @@ html .u-short{display:none}
   $$('.pack input').forEach(function (i) { i.addEventListener('change', function () { pick(i.value) }) })
   $$('[data-show]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show) }) })
 
-  /* cart: it counts the bottles that are paid for, and until the offer ends every two of them bring one more free of charge */
+  /* cart: it counts the bottles that are paid for. Until the offer ends every two of them bring one more free of charge; afterwards every two of them cost less than two single ones.
+     The browser keeps it while the window is open, so that a look at the terms does not empty it */
   var paid = 0, box = $('[data-cart]'), lost = false
+  try { paid = clamp(parseInt(sessionStorage.getItem('jv-cart'), 10) || 0, 0, 999) } catch (e) {}
   function gift(n) { return over ? 0 : Math.floor(n / 2) }
+  function cost(n) { return over ? Math.floor(n / 2) * PAIR + n % 2 * ONE : n * ONE }
   function bottles(n) { return both(n + (n === 1 ? '\u00a0purkki' : '\u00a0purkkia'), n + (n === 1 ? '\u00a0bottle' : '\u00a0bottles')) }
   function row(n, what, sum, more, free) {
     return '<li><span class="pic"><img src="img/' + (free ? 't-gift' : 't-pack-1') + '.jpg" width="240" height="240" alt="">' + (free ? '<span class="seal seal-s"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span>' : '') + '</span><div><b>' + what + '</b><small>' + both(n * 12 + ' kapselia', n * 12 + ' capsules') + '</small></div><span class="p">' + (free ? '<s><span class="sr">' + both('Arvo', 'Worth') + ' </span>' + price(n * ONE) + '</s> ' : '') + price(sum) + '</span>' + more + '</li>'
   }
   function draw() {
     var free = gift(paid), n = paid + free, fi = root.lang === 'fi', act = d.activeElement, was = act && box.contains(act) ? (act.hasAttribute('data-less') ? 'less' : act.hasAttribute('data-more') ? 'more' : '') : ''
-    $('[data-cart-lines]').innerHTML = !paid ? '' : row(paid, 'Jumbo\u00a0V, ' + bottles(paid), paid * ONE,
+    $('[data-cart-lines]').innerHTML = !paid ? '' : row(paid, 'Jumbo\u00a0V, ' + bottles(paid), cost(paid),
       '<div class="qty"><button type="button" data-less aria-label="' + (fi ? 'Vähennä yksi purkki' : 'Remove one bottle') + '">−</button><output>' + paid + '</output><button type="button" data-more aria-label="' + (fi ? 'Lisää yksi purkki' : 'Add one bottle') + '">+</button>' +
       '<button type="button" class="link" data-drop>' + both('Poista', 'Remove') + '</button></div>') +
       (free ? row(free, 'Jumbo\u00a0V, ' + bottles(free) + both(' ilmaiseksi', '\u00a0free'), 0, '', true) : '')
-    /* the meter: two bottles paid for, the third is the gift. It shows the three that are being filled just now */
-    var odd = paid % 2 === 1; $('[data-cart-hint]').classList.toggle('is-full', !odd); $('[data-cart-more]').hidden = !odd
+    /* the meter: two bottles paid for, the third is the gift. It shows the three that are being filled just now. After the offer it only says what the second bottle saves */
+    var odd = paid % 2 === 1, less = 2 * ONE - PAIR, lf = money.fi(less), le = money.en(less); $('[data-cart-hint]').hidden = over && !odd; $('[data-cart-hint]').classList.toggle('is-full', !odd); $('[data-cart-more]').hidden = !odd
     $$('[data-slot]').forEach(function (e, i) { e.classList.toggle('is-on', !odd || i === 0) })
-    $('[data-cart-hint-text]').innerHTML = !odd ? (free === 1 ? both('Kolmas purkki on ilmainen.', 'The third bottle is free.') : both(free + ' purkkia on ilmaisia.', free + ' bottles are free.')) :
+    $('[data-cart-hint-text]').innerHTML = over ? (paid === 1 ? both('Lisää toinen purkki, niin säästät ' + lf + '.', 'Add a second bottle and save ' + le + '.') : both('Lisää vielä yksi purkki, niin säästät ' + lf + ' lisää.', 'Add one more bottle and save another ' + le + '.')) : !odd ? (free === 1 ? both('Kolmas purkki on ilmainen.', 'The third bottle is free.') : both(free + ' purkkia on ilmaisia.', free + ' bottles are free.')) :
       paid === 1 ? both('Lisää toinen purkki, niin saat kolmannen ilmaiseksi.', 'Add a second bottle and get the third free.') : both('Lisää vielä yksi purkki, niin saat yhden lisää ilmaiseksi.', 'Add one more bottle and get another one free.')
-    $('[data-cart-save-row]').hidden = !free; $('[data-cart-save]').innerHTML = price(free * ONE)
+    var kept = n * ONE - cost(paid); $('[data-cart-save-row]').hidden = kept < .005; $('[data-cart-save]').innerHTML = price(kept)
     $$('[data-count]').forEach(function (e) { e.textContent = n })
-    $$('[data-cart-total]').forEach(function (e) { e.innerHTML = price(paid * ONE) })
+    $$('[data-cart-total]').forEach(function (e) { e.innerHTML = price(cost(paid)) })
     $('[data-cart-empty]').hidden = n > 0; $('[data-cart-full]').hidden = n === 0; $('[data-cart-note]').hidden = true; if (!n) lost = false; $('[data-cart-lost]').hidden = !lost
+    try { sessionStorage.setItem('jv-cart', paid) } catch (e) {}
     act = d.activeElement   // a button that was redrawn or hidden has lost the focus; Firefox still names it
     if (was && (!box.contains(act) || !act.offsetParent)) { var again = $('.qty [data-' + was + ']', box); if (again) again.focus(); else box.focus({ preventScroll: true }) }
   }
@@ -1107,7 +1190,7 @@ html .u-short{display:none}
   var clocks = $$('[data-clock]'), beat = 0
   function deal() {
     var s = Math.floor((END - Date.now()) / 1000), v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 }
-    if (!(s >= 0)) { clearInterval(beat); if (!over) { lost = gift(paid) > 0; over = true; root.classList.add('deal-over'); pick('1'); if (!talk.classList.contains('is-on')) talkLong(); draw(); frame() } return }
+    if (!(s >= 0)) { clearInterval(beat); if (!over) { lost = gift(paid) > 0; over = true; root.classList.add('deal-over'); pick(now.free ? '2' : '1'); if (!talk.classList.contains('is-on')) talkLong(); draw(); frame() } return }
     clocks.forEach(function (c) { c.hidden = false; $$('[data-c]', c).forEach(function (e) { var n = v[e.dataset.c], t = (n < 10 && e.dataset.c !== 'd' ? '0' : '') + n; if (e.textContent !== t) e.textContent = t }) })
   }
 
@@ -1130,17 +1213,17 @@ html .u-short{display:none}
   function films() {
     /* a slow line gives the first film and the presenter their turn first: a picture is asked for two and a half screens ahead (warm() below fetches the rest early), a film one screen ahead,
        and none while the presenter or a film on the screen still loads. A film that has left the screen half loaded gives the line back and starts anew when it returns */
-    var h = window.innerHeight, waits = talkWaits() || vids.some(function (v) { return !v.paused && v.readyState < 4 })
+    var h = window.innerHeight, w = window.innerWidth, waits = talkWaits() || vids.some(function (v) { return !v.paused && v.readyState < 4 })
     late = late.filter(function (m) { var r = m.getBoundingClientRect(); if (r.top < h * 2.5 && r.bottom > -h) { m.loading = 'eager'; return false } return true })
     vids.forEach(function (v) {
-      var r = v.getBoundingClientRect(), view = v.closest('.view')
-      var on = r.bottom > h * .06 && r.top < h * .94 && r.width > 0 && (!view || view.classList.contains('is-on'))
-      var open = !view || view.classList.contains('is-on'), near = r.bottom > -h && r.width > 0, away = !open || r.bottom < -h * .5 || r.top > h * 2.2
+      var r = v.getBoundingClientRect(), view = v.closest('.view'), row = legs.contains(v), side = !row || r.right > -w * .6 && r.left < w * 1.6
+      var on = r.bottom > h * .06 && r.top < h * .94 && r.width > 0 && (!view || view.classList.contains('is-on')) && (!row || r.right > w * .25 && r.left < w * .75)
+      var open = !view || view.classList.contains('is-on'), near = r.bottom > -h && r.width > 0, away = !open || r.bottom < -h * .5 || r.top > h * 2.2 || !side
       if (near && r.top < h * (open ? 2.5 : 1)) first(v)
       if (away && v.paused && halfway(v)) { v.preload = 'none'; v.load() }
-      if (v.preload === 'none' && open && !waits && r.bottom > -h * .2 && r.width > 0 && r.top < h * 2) v.preload = 'auto'
+      if (v.preload === 'none' && open && side && !waits && r.bottom > -h * .2 && r.width > 0 && r.top < h * 2) v.preload = 'auto'
       if (v.hasAttribute('data-once')) {
-        if (v.currentTime > 0 && (r.bottom < 0 || r.top > h)) v.currentTime = 0
+        if (v.currentTime > 0 && (r.bottom < 0 || r.top > h || row && (r.right < 2 || r.left > w - 2))) v.currentTime = 0
         if (v.ended || (!v.currentTime && Math.min(r.bottom, h) - Math.max(r.top, 0) < Math.min(r.height, h) / 2)) on = false
       }
       if (on && !stopped) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}) } }
@@ -1213,6 +1296,61 @@ html .u-short{display:none}
     if (soon || !(left || own && !talk.classList.contains('is-on')) || stopped || d.hidden || talkSeen() < .7) return
     soon = setTimeout(function () { soon = 0; if (stopped || d.hidden || !tv.paused || talkSeen() < .7) return; if (left) { left = false; talkRun() } else if (own && !talk.classList.contains('is-on')) talkStart(true) }, 350)          /* a page that only runs past does not start it */
   }
+
+  /* inside the body, on a phone held upright: the five scenes lie side by side. A swipe goes to the next one and the capsule runs along its line with them; the capsule and the names of the stops move the scenes as well.
+     at: where on the line (0 to 100) the capsule stands over each name */
+  var legs = $('[data-legs]'), wline = $('[data-way-line]'), stops = $$('[data-stop]'), last5 = stops.length - 1, at = [0, 25, 50, 75, 100], here = -1, goal = -1, pulled = false, finger = false, still = 0, kept = -1, hint = calm ? -1 : 0
+  function wayWide() { return legs.clientWidth || 1 }
+  function wayRead(v, a, b) { var i = 1; while (i < last5 && v > a[i]) i++; return b[i - 1] + (b[i] - b[i - 1]) * clamp((v - a[i - 1]) / (a[i] - a[i - 1] || 1), 0, 1) }          /* where v stands in the list a, read off in the list b */
+  var count = stops.map(function (b, i) { return i })
+  function wayMark() {
+    if (kept > -1 || !upright.matches) return
+    var q = clamp(legs.scrollLeft / wayWide(), 0, last5), i = Math.round(q), v = wayRead(q, count, at)
+    if (!pulled) wline.value = v
+    wline.style.setProperty('--p', v.toFixed(2) + '%')
+    if (i !== here) { here = i; stops.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'step' : 'false') }) }
+    var t = $('.' + root.lang, stops[i]).textContent; if (wline.getAttribute('aria-valuetext') !== t) wline.setAttribute('aria-valuetext', t)
+  }
+  function wayPlace() {          /* the names are as wide as their words, so the stops are not at even distances; 48 is the capsule's width */
+    var r = wline.getBoundingClientRect(); if (r.width) at = stops.map(function (b) { var c = b.getBoundingClientRect(); return clamp(((c.left + c.right) / 2 - r.left - 24) / (r.width - 48) * 100, 0, 100) })
+    wayMark()
+  }
+  function wayTurn() {          /* held on its side the scenes stand one under the other; turned back, the row stands at the scene it was left at */
+    if (window.innerWidth > 860 || window.innerHeight < window.innerWidth) { if (kept < 0) kept = Math.max(here, 0); return }
+    var i = kept < 0 ? Math.max(here, 0) : kept
+    requestAnimationFrame(function () { kept = -1; if (!pulled) legs.scrollLeft = i * wayWide(); wayPlace() })
+  }
+  function wayRest() {          /* nothing moves any more: a row that stopped between two scenes goes to the nearer one */
+    if (pulled || finger || hint === 1) return
+    if (upright.matches && Math.abs(legs.scrollLeft / wayWide() - here) > .02) { wayGo(here); return }
+    goal = -1; legs.style.scrollSnapType = ''
+  }
+  function waySoon() { clearTimeout(still); still = setTimeout(wayRest, 200) }
+  function wayGo(i) { goal = clamp(i, 0, last5); hint = -1; legs.scrollTo({ left: goal * wayWide(), behavior: calm ? 'auto' : 'smooth' }); waySoon() }
+  legs.addEventListener('scroll', function () { wayMark(); ask(); waySoon() }, { passive: true })
+  stops.forEach(function (b, i) { b.addEventListener('click', function () { wayGo(i) }) })
+  wline.addEventListener('input', function () { hint = -1; pulled = true; legs.style.scrollSnapType = 'none'; legs.scrollLeft = wayRead(+wline.value, at, count) * wayWide() })
+  wline.addEventListener('change', function () { if (!pulled) return; pulled = false; wayGo(Math.round(wayRead(+wline.value, at, count))) })
+  wline.addEventListener('keydown', function (e) {
+    var by = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key], i = by ? (goal < 0 ? here : goal) + by : e.key === 'Home' ? 0 : e.key === 'End' ? last5 : -1
+    if (by || i > -1) { e.preventDefault(); wayGo(i) }
+  })
+  /* once, when the row stands on the screen: the scenes move a little to the side and back, and the capsule with them, so that it shows that they can be swiped */
+  function wayHint() {
+    if (hint || stopped || !upright.matches || legs.scrollLeft > 2) return
+    var r = legs.getBoundingClientRect(), h = window.innerHeight; if (r.top > h * .3 || r.top < -h * .25) return
+    hint = 1; setTimeout(function () {
+      var t0 = 0; if (hint !== 1) return
+      legs.style.scrollSnapType = 'none'
+      requestAnimationFrame(function go(now) {
+        if (hint !== 1) { waySoon(); return }
+        t0 = t0 || now; var q = clamp((now - t0) / 1500, 0, 1); legs.scrollLeft = wayWide() * .22 * Math.pow(Math.sin(Math.PI * q), 2)
+        if (q < 1) requestAnimationFrame(go); else { hint = -1; waySoon() }
+      })
+    }, 1100)
+  }
+  ;['pointerdown', 'touchstart', 'wheel'].forEach(function (n) { legs.addEventListener(n, function () { hint = -1; if (n === 'touchstart') finger = true }, { passive: true }) })
+  ;['touchend', 'touchcancel'].forEach(function (n) { legs.addEventListener(n, function (e) { finger = !!(e.touches && e.touches.length); waySoon() }, { passive: true }) })
 
   /* the capsule slides over the ice once, when its picture is there */
   var gl = $('[data-glide]'), hero = $('.hero')
@@ -1291,13 +1429,13 @@ html .u-short{display:none}
   }
 
   var tick = false
-  function frame() { tick = false; chrome(); films(); talkFrame() }
+  function frame() { tick = false; chrome(); films(); talkFrame(); wayHint() }
   function ask() { if (!tick) { tick = true; requestAnimationFrame(frame) } }
   var rest = 0; window.addEventListener('scroll', function () { ask(); clearTimeout(rest); rest = setTimeout(ask, 350) }, { passive: true });          /* once more when the page has come to rest: what was stopped a moment ago can give the line back */
-  window.addEventListener('resize', ask); window.addEventListener('load', ask)
+  window.addEventListener('resize', function () { wayTurn(); ask() }); window.addEventListener('load', function () { wayPlace(); ask() })
   d.addEventListener('visibilitychange', ask)
-  if (over) pick('1')
-  talkLong(); ready = true; draw(); frame(); beat = setInterval(deal, 1000); deal()
+  if (over) pick('2')
+  talkLong(); ready = true; draw(); wayPlace(); frame(); beat = setInterval(deal, 1000); deal()
 })()
 </script>
 </body>
